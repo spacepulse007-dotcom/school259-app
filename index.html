@@ -31,10 +31,10 @@ h3{font-size:15px;font-weight:700;color:var(--mu);margin:24px 0 10px}
 .hero .info small{color:#c9d8ff;font-size:13px}
 .hero .info b{display:block;font-size:23px;margin:4px 0;line-height:1.15}
 .hero .info span{font-size:14px;color:#c9d8ff}
-.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;padding:2px 0 14px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
-.mini{min-width:0;padding:12px;border-radius:18px}
-.mini .e{font-size:24px}.mini b{display:block;font-size:14px;margin-top:6px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.mini small{color:var(--mu);font-size:12px}
+.mini{flex:none;width:112px;padding:12px;border-radius:18px}
+.mini .e{font-size:24px}.mini b{display:block;font-size:14px;margin-top:6px}.mini small{color:var(--mu);font-size:12px}
 .mini.cur,.row.cur{border-color:#3b7bff;box-shadow:0 0 0 2px #3b7bff,0 12px 30px rgba(59,123,255,.25)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{padding:16px;border-radius:20px;color:var(--tx);font:inherit;text-align:left;cursor:pointer;display:block;width:100%}
@@ -161,7 +161,7 @@ const I18N = {
     hello:"Salom",lessonsFrom:a=>`darslar ${a} da boshlanadi`,noLessons:"Bugun dars yo'q",weekend:"Bugun dam olish kuni",rest:"Dam oling!",ended:"Darslar tugadi",goodRest:"Yaxshi dam oling!",untilStart:"boshlanishigacha",minsLeft:"daqiqa qoldi",nowGoing:"Hozir davom etmoqda",nextLesson:"Keyingi dars",
     lessonAt:(n,t)=>`${n}-dars, ${t} da`,lessonUntil:(n,t)=>`${n}-dars, ${t} gacha`,lessonN:n=>`${n}-dars`,then:"Keyingisi: ",noDay:"Bu kunda dars yo'q 🎉",tomorrow:"ertaga",firstLesson:d=>`Birinchi dars, ${d}`,tapChange:", almashtirish uchun bosing",notChosen:"tanlanmagan"}
 };
-const SUBJ_RU = {"Kimyo":"Химия","Biologiya":"Биология","Fizika":"Физика","Informatika":"Информатика","Algebra":"Алгебра","Geometriya":"Геометрия","Ingliz tili":"Английский язык","Liter":"Литература","Rus tili":"Русский язык","Uzb. t":"Узбекский язык","O'zb. tar.":"История Узбекистана","Jahon tar.":"Всемирная история","Jism. tarb.":"Физкультура","ChQBT":"НВП","Astronomiya":"Астрономия","Tarbiya":"Воспитание","Huquq":"Право","Tadbirkorlik":"Предпринимательство"};
+const SUBJ_RU = {"Kimyo":"Химия","Biologiya":"Биология","Fizika":"Физика","Informatika":"Информатика","Algebra":"Алгебра","Geometriya":"Геометрия","Ingliz tili":"Английский","Liter":"Литература","Rus tili":"Русский язык","Uzb. t":"Узбекский язык","O'zb. tar.":"История Узбекистана","Jahon tar.":"Всемирная история","Jism. tarb.":"Физкультура","ChQBT":"НВП","Astronomiya":"Астрономия","Tarbiya":"Воспитание","Huquq":"Право","Tadbirkorlik":"Бизнес"};
 const WD = {ru:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],uz:["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"]};
 const MON = {ru:["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"],uz:["yan","fev","mar","apr","may","iyn","iyl","avg","sen","okt","noy","dek"]};
 const ICONS = {"Kimyo":["🧪","#2ecc9a"],"Biologiya":["🌿","#34c759"],"Fizika":["⚛️","#5a8bff"],"Informatika":["💻","#7c5cff"],"Algebra":["📐","#7c5cff"],"Geometriya":["📏","#5a8bff"],"Ingliz tili":["🇬🇧","#4aa8ff"],"Liter":["📖","#ff9f5a"],"Rus tili":["✏️","#ff6b8b"],"Uzb. t":["✏️","#ff6b8b"],"O'zb. tar.":["🏛️","#c9a24b"],"Jahon tar.":["🌍","#27b8ff"],"Jism. tarb.":["⚽","#3ddc97"],"ChQBT":["🎖️","#8a8f4a"],"Astronomiya":["🔭","#7c5cff"],"Tarbiya":["🤝","#ff9f5a"],"Huquq":["⚖️","#c9a24b"],"Tadbirkorlik":["💼","#ffb020"]};
