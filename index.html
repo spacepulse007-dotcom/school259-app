@@ -3,103 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf1ff">
 <title>Школьный помощник</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{
-  --paper:#f6f4ec; --ink:#1d2a5b; --muted:#6b7190; --line:#d9dcea; --card:#ffffff;
-  --accent:#d6453d; --soft:#e9ecfa;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark){
-  :root{--paper:#141829; --ink:#e8ebff; --muted:#9aa1c4; --line:#2a3050; --card:#1d2238; --accent:#ff7a6e; --soft:#262c4a; color-scheme: dark;}
-}
+:root{--bg:#eaf1ff;--card:#ffffff;--stroke:rgba(27,63,214,.09);--tx:#0f1c4d;--mu:#6a7aa8;color-scheme:light}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%}
-body{
-  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
-  background:var(--paper); color:var(--ink);
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:24px 24px; background-position:-1px -1px;
-  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
-}
-main{max-width:520px;margin:0 auto;padding:20px 16px 32px;background:linear-gradient(var(--paper),var(--paper)) padding-box;min-height:100vh;border-left:2px solid var(--accent);margin-left:max(12px,calc(50% - 260px))}
-h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
-h2{font-size:22px;font-weight:800;margin-bottom:14px}
-.sub{color:var(--muted);margin:4px 0 18px;font-size:15px}
-.now{background:var(--ink);color:var(--paper);border-radius:18px;padding:18px;margin-bottom:18px}
-.now small{opacity:.75;font-size:13px}
-.now b{display:block;font-size:24px;margin:4px 0 2px}
-.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:12px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);width:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:radial-gradient(520px 340px at 100% 0,rgba(255,210,74,.55),transparent 70%),radial-gradient(560px 420px at 0 100%,rgba(255,170,140,.45),transparent 70%),var(--bg);background-attachment:fixed;color:var(--tx);min-height:100vh;overflow-x:hidden}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 110px}
+section{display:none}section.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
+h2{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:14px}
+h3{font-size:15px;font-weight:700;color:var(--mu);margin:24px 0 10px}
+.sub{color:var(--mu);margin:6px 0 20px;text-transform:capitalize}
+.glass{background:var(--card);border:1px solid var(--stroke);border-radius:22px;box-shadow:0 1px 2px rgba(27,63,214,.05),0 12px 30px rgba(27,63,214,.08)}
+.hero{display:flex;align-items:center;gap:18px;padding:22px;background:radial-gradient(260px 200px at 100% 0,rgba(255,210,74,.35),transparent 70%),linear-gradient(150deg,#1636c9,#3b7bff);color:#fff;border:0;border-radius:28px;box-shadow:0 22px 44px rgba(27,63,214,.35)}
+.ring{position:relative;width:112px;height:112px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .t{stroke:rgba(255,255,255,.2)}
+.ring .p{stroke:url(#g);stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1s}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:28px;line-height:1}.ring small{color:#c9d8ff;font-size:12px}
+.hero .info small{color:#c9d8ff;font-size:13px}
+.hero .info b{display:block;font-size:23px;margin:4px 0;line-height:1.15}
+.hero .info span{font-size:14px;color:#c9d8ff}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.mini{flex:none;width:112px;padding:12px;border-radius:18px}
+.mini .e{font-size:24px}.mini b{display:block;font-size:14px;margin-top:6px}.mini small{color:var(--mu);font-size:12px}
+.mini.cur,.row.cur{border-color:#3b7bff;box-shadow:0 0 0 2px #3b7bff,0 12px 30px rgba(59,123,255,.25)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.tile{padding:16px;border-radius:20px;color:var(--tx);font:inherit;text-align:left;cursor:pointer;display:block;width:100%}
 .tile:active{transform:scale(.97)}
-.tile span{font-size:30px}
-.tile b{font-size:16px}
-.tile em{font-style:normal;color:var(--muted);font-size:13px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px}
-.chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
-.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.row{display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px}
-.row.cur{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
-.n{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;flex:none}
-.row div b{display:block}
-.row div small{color:var(--muted)}
-.empty{color:var(--muted);padding:18px 4px}
-.hidden{display:none}
-button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tile .e{font-size:26px;display:block;margin-bottom:10px}.tile b{display:block}.tile small{color:var(--mu)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding:2px;scrollbar-width:none}
+.chip{flex:none;padding:9px 18px;border-radius:999px;border:1px solid var(--stroke);background:#fff;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(27,63,214,.06)}
+.chip.on{background:#1636c9;color:#ffd24a;border-color:#1636c9}
+.row{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;margin-bottom:10px}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
+.row b{display:block;font-size:16px}.row small{color:var(--mu)}
+.row .no{margin-left:auto;color:#b9c5e6;font-weight:800;font-size:18px}
+.empty{color:var(--mu);padding:20px 4px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 12px)}
+nav div{display:flex;width:100%;max-width:492px;padding:6px;gap:4px;border-radius:26px;background:rgba(255,255,255,.9);border:1px solid var(--stroke);box-shadow:0 12px 32px rgba(27,63,214,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:11px;font-weight:600;padding:9px 0;border-radius:20px;cursor:pointer}
+nav button span{display:block;font-size:20px;margin-bottom:2px}
+nav button.on{color:#ffd24a;background:#1636c9}
+button:focus-visible{outline:2px solid #3b7bff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.head .sub{margin:6px 0 0}
+.daybadge{flex:none;width:72px;border-radius:20px;background:#fff;text-align:center;overflow:hidden;box-shadow:0 1px 2px rgba(27,63,214,.05),0 12px 30px rgba(27,63,214,.12);border:1px solid var(--stroke)}
+.daybadge b{display:block;font-size:32px;line-height:1;padding-top:12px;font-weight:800}
+.daybadge small{display:block;margin-top:8px;padding:5px 0;background:#1636c9;color:#ffd24a;font-size:12px;font-weight:700;text-transform:capitalize}
 </style>
 </head>
 <body>
 <main>
-
-<section id="home">
-  <h1>Школьный помощник</h1>
-  <p class="sub" id="hello">Выбери, что нужно</p>
-  <div class="now" id="now"></div>
+<section id="home" class="on">
+  <div class="head"><div><h1 id="hello">Привет!</h1><p class="sub" id="date"></p></div><div class="daybadge"><b id="dnum"></b><small id="dmon"></small></div></div>
+  <div class="hero glass" id="hero"></div>
+  <h3>Сегодня</h3>
+  <div class="strip" id="strip"></div>
+  <h3>Быстрый доступ</h3>
   <div class="grid">
-    <button class="tile" data-go="schedule"><span>📚</span><div><b>Расписание</b><br><em>по классам и дням</em></div></button>
-    <button class="tile" data-go="bells"><span>🔔</span><div><b>Звонки</b><br><em>время уроков</em></div></button>
-    <button class="tile" data-go="subs"><span>🔄</span><div><b>Замены</b><br><em>что изменилось</em></div></button>
-    <button class="tile" data-go="contacts"><span>👩‍🏫</span><div><b>Контакты</b><br><em>учителя и школа</em></div></button>
+    <button class="tile glass" data-go="subs"><span class="e">🔄</span><b>Замены</b><small>что изменилось</small></button>
+    <button class="tile glass" data-go="contacts"><span class="e">👩‍🏫</span><b>Контакты</b><small>учителя и школа</small></button>
   </div>
 </section>
-
-<section id="schedule" class="hidden">
-  <h2>Расписание</h2>
-  <div class="chips" id="classChips"></div>
-  <div class="chips" id="dayChips"></div>
-  <div id="lessons"></div>
-</section>
-
-<section id="bells" class="hidden"><h2>Расписание звонков</h2><div id="bellList"></div></section>
-
-<section id="subs" class="hidden"><h2>Замены</h2><div id="subList"></div></section>
-
-<section id="contacts" class="hidden"><h2>Контакты</h2><div id="contactList"></div></section>
-
+<section id="schedule"><h2>Расписание</h2><div class="chips" id="dayChips"></div><div id="lessons"></div></section>
+<section id="bells"><h2>Звонки</h2><div id="bellList"></div></section>
+<section id="more"><h2>Ещё</h2><h3>Замены</h3><div id="subList"></div><h3>Контакты</h3><div id="contactList"></div></section>
 </main>
+
+<nav><div>
+  <button data-tab="home" class="on"><span>🏠</span>Главная</button>
+  <button data-tab="schedule"><span>📚</span>Уроки</button>
+  <button data-tab="bells"><span>🔔</span>Звонки</button>
+  <button data-tab="more"><span>✨</span>Ещё</button>
+</div></nav>
+
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#ffe9a3"/></linearGradient></defs></svg>
 
 <script>
 /* ====== ТВОИ ДАННЫЕ: меняй здесь ====== */
 const SCHEDULE = {
-  "5А": {
-    "Пн": ["Математика","Русский язык","История","Физкультура"],
-    "Вт": ["Литература","Английский","Биология","Математика"],
-    "Ср": ["Русский язык","География","Музыка","Математика"],
-    "Чт": ["Английский","История","Физкультура","Литература"],
-    "Пт": ["Математика","Биология","Русский язык","Технология"]
-  },
-  "5Б": {
-    "Пн": ["Русский язык","Математика","Физкультура","История"],
-    "Вт": ["Биология","Литература","Математика","Английский"],
-    "Ср": ["Математика","Музыка","Русский язык","География"],
-    "Чт": ["История","Английский","Литература","Физкультура"],
-    "Пт": ["Технология","Математика","Биология","Русский язык"]
-  }
+  "Пн": ["Математика","Русский язык","История","Физкультура"],
+  "Вт": ["Литература","Английский","Биология","Математика"],
+  "Ср": ["Русский язык","География","Музыка","Математика"],
+  "Чт": ["Английский","История","Физкультура","Литература"],
+  "Пт": ["Математика","Биология","Русский язык","Технология"]
 };
-const BELLS = [["08:30","09:15"],["09:25","10:10"],["10:25","11:10"],["11:25","12:10"],["12:20","13:05"],["13:15","14:00"]];
+// уроки с 8:00, по 45 минут, перемены по 10 минут
+const BELLS = [["08:00","08:45"],["08:55","09:40"],["09:50","10:35"],["10:45","11:30"],["11:40","12:25"],["12:35","13:20"]];
 const SUBS = [{text:"Сегодня замен нет"}];
 const CONTACTS = [
   {name:"Секретарь школы", info:"+998 00 000 00 00"},
@@ -107,65 +105,69 @@ const CONTACTS = [
 ];
 /* ====================================== */
 
+const ICONS = {"Математика":["📐","#7c5cff"],"Русский язык":["✏️","#ff6b8b"],"Литература":["📖","#ff9f5a"],"История":["🏛️","#c9a24b"],"Физкультура":["⚽","#3ddc97"],"Английский":["🇬🇧","#4aa8ff"],"Биология":["🌿","#34c759"],"География":["🌍","#27d3ff"],"Музыка":["🎵","#c76bff"],"Технология":["🛠️","#ffb020"],"Физика":["⚛️","#5a8bff"],"Химия":["🧪","#2ecc9a"],"Информатика":["💻","#7c5cff"]};
+const ic = n => ICONS[n] || ["📘","#7c5cff"];
 const tg = window.Telegram && Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
+if (tg){ tg.ready(); tg.expand(); try{ tg.setHeaderColor("#eaf1ff"); tg.setBackgroundColor("#eaf1ff"); }catch(e){} }
 const $ = id => document.getElementById(id);
 const DAYS = ["Пн","Вт","Ср","Чт","Пт"];
 const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
-let cls = Object.keys(SCHEDULE)[0];
+const pad = (n) => ("0"+n).slice(-2);
 let day = DAYS[Math.min(Math.max(new Date().getDay()-1,0),4)];
-try { cls = localStorage.getItem("cls") || cls; } catch(e){}
-if (!SCHEDULE[cls]) cls = Object.keys(SCHEDULE)[0];
 
-function show(id){
-  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== id));
-  if (tg) { id === "home" ? tg.BackButton.hide() : tg.BackButton.show(); }
+function tab(id){
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("on", s.id === id));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === id));
   window.scrollTo(0,0);
 }
-document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
-if (tg) tg.BackButton.onClick(() => show("home"));
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.tab));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => tab("more"));
 
 function chips(box, items, active, on){
   box.innerHTML = "";
-  items.forEach(v => {
-    const b = document.createElement("button");
-    b.className = "chip" + (v === active ? " on" : "");
-    b.textContent = v; b.onclick = () => on(v);
-    box.appendChild(b);
-  });
+  items.forEach(v => { const b = document.createElement("button"); b.className = "chip"+(v===active?" on":""); b.textContent = v; b.onclick = () => on(v); box.appendChild(b); });
+}
+function nowInfo(){
+  const d = new Date(), mins = d.getHours()*60+d.getMinutes(), dn = DAYS[d.getDay()-1];
+  return {d, mins, dn, list: dn ? (SCHEDULE[dn] || []) : []};
 }
 function renderSchedule(){
-  chips($("classChips"), Object.keys(SCHEDULE), cls, v => { cls = v; try{localStorage.setItem("cls",v)}catch(e){} renderSchedule(); renderNow(); });
   chips($("dayChips"), DAYS, day, v => { day = v; renderSchedule(); });
-  const list = (SCHEDULE[cls] || {})[day] || [];
-  const now = new Date(), mins = now.getHours()*60+now.getMinutes();
-  const today = DAYS[now.getDay()-1] === day;
+  const {mins, dn} = nowInfo(), list = SCHEDULE[day] || [];
   $("lessons").innerHTML = list.length ? list.map((l,i) => {
-    const [a,b] = BELLS[i] || ["",""];
-    const cur = today && a && mins >= toMin(a) && mins < toMin(b);
-    return `<div class="row${cur?" cur":""}"><div class="n">${i+1}</div><div><b>${l}</b><small>${a} – ${b}</small></div></div>`;
-  }).join("") : '<p class="empty">В этот день уроков нет</p>';
+    const [a,b] = BELLS[i] || ["",""], [e,c] = ic(l);
+    const cur = dn === day && a && mins >= toMin(a) && mins < toMin(b);
+    return `<div class="row glass${cur?" cur":""}"><div class="ico" style="background:${c}33">${e}</div><div><b>${l}</b><small>${a} – ${b}</small></div><span class="no">${i+1}</span></div>`;
+  }).join("") : '<p class="empty">В этот день уроков нет 🎉</p>';
 }
-function renderNow(){
-  const d = new Date(), mins = d.getHours()*60+d.getMinutes(), dn = DAYS[d.getDay()-1];
-  const list = dn ? (SCHEDULE[cls][dn] || []) : [];
-  let html = `<small>Класс ${cls}</small><b>Уроков больше нет</b><small>Хорошего отдыха!</small>`;
-  if (!list.length) html = `<small>Класс ${cls}</small><b>Сегодня выходной</b><small>Уроков нет</small>`;
-  let pct = 0;
+function renderHome(){
+  const {d, mins, dn, list} = nowInfo();
+  $("date").textContent = d.toLocaleDateString("ru-RU",{weekday:"long"}) + ", уроки с " + BELLS[0][0];
+  $("dnum").textContent = d.getDate();
+  $("dmon").textContent = d.toLocaleDateString("ru-RU",{month:"short"}).replace(".","");
+  let big = "–", unit = "", title = "Уроки закончились", sub = "Хорошего отдыха!", pct = 0;
+  if (!list.length){ title = "Сегодня выходной"; sub = "Уроков нет"; }
   for (let i = 0; i < list.length; i++){
-    const [a,b] = BELLS[i], s = toMin(a), e = toMin(b);
-    if (mins < s){ html = `<small>Дальше, в ${a}</small><b>${list[i]}</b><small>${i+1}-й урок</small>`; break; }
-    if (mins < e){ pct = (mins-s)/(e-s)*100; html = `<small>Сейчас идёт, до ${b}</small><b>${list[i]}</b><small>${i+1}-й урок</small>`; break; }
+    const s = toMin(BELLS[i][0]), e = toMin(BELLS[i][1]);
+    if (mins < s){ big = pad(Math.floor((s-mins)/60))+":"+pad((s-mins)%60); unit = "до начала"; title = list[i]; sub = (i+1)+"-й урок, в "+BELLS[i][0]; break; }
+    if (mins < e){ big = e-mins; unit = "мин осталось"; pct = (mins-s)/(e-s); title = list[i]; sub = (i+1)+"-й урок, до "+BELLS[i][1]+(list[i+1] ? ". Дальше: "+list[i+1] : ""); break; }
   }
-  $("now").innerHTML = html + `<div class="bar"><i style="width:${pct}%"></i></div>`;
+  $("hero").innerHTML = `<div class="ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle class="t" cx="56" cy="56" r="50"/><circle class="p" cx="56" cy="56" r="50" style="stroke-dashoffset:${314*(1-pct)}"/></svg><div><b>${big}</b><small>${unit}</small></div></div><div class="info"><small>${pct ? "Сейчас идёт" : "Следующий урок"}</small><b>${title}</b><span>${sub}</span></div>`;
+  $("strip").innerHTML = list.length ? list.map((l,i) => {
+    const [e,c] = ic(l), cur = mins >= toMin(BELLS[i][0]) && mins < toMin(BELLS[i][1]);
+    return `<div class="mini glass${cur?" cur":""}"><div class="e">${e}</div><b>${l}</b><small>${BELLS[i][0]}</small></div>`;
+  }).join("") : '<p class="empty">Сегодня уроков нет</p>';
 }
-$("bellList").innerHTML = BELLS.map((b,i) => `<div class="row"><div class="n">${i+1}</div><div><b>${b[0]} – ${b[1]}</b></div></div>`).join("");
-$("subList").innerHTML = SUBS.map(s => `<div class="row"><div><b>${s.text}</b></div></div>`).join("");
-$("contactList").innerHTML = CONTACTS.map(c => `<div class="row"><div><b>${c.name}</b><small>${c.info}</small></div></div>`).join("");
-
-const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
-if (user && user.first_name) $("hello").textContent = "Привет, " + user.first_name + "! Выбери, что нужно";
-renderSchedule(); renderNow(); setInterval(renderNow, 60000);
+function renderBells(){
+  const {mins} = nowInfo();
+  $("bellList").innerHTML = BELLS.map((b,i) => `<div class="row glass${mins>=toMin(b[0])&&mins<toMin(b[1])?" cur":""}"><div class="ico" style="background:#3b7bff1a">${i+1}</div><div><b>${b[0]} – ${b[1]}</b><small>${i+1}-й урок</small></div></div>`).join("");
+}
+function renderAll(){ renderSchedule(); renderHome(); renderBells(); }
+$("subList").innerHTML = SUBS.map(s => `<div class="row glass"><div class="ico" style="background:#3b7bff1a">🔄</div><b>${s.text}</b></div>`).join("");
+$("contactList").innerHTML = CONTACTS.map(c => `<div class="row glass"><div class="ico" style="background:#3b7bff1a">👩‍🏫</div><div><b>${c.name}</b><small>${c.info}</small></div></div>`).join("");
+const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+$("hello").textContent = u && u.first_name ? "Привет, "+u.first_name+"!" : "Привет!";
+renderAll(); setInterval(renderAll, 30000);
 </script>
 </body>
 </html>
