@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf1ff">
+<title>Школьный помощник</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#eaf1ff;--card:#ffffff;--stroke:rgba(27,63,214,.09);--tx:#0f1c4d;--mu:#6a7aa8;color-scheme:light}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:radial-gradient(520px 340px at 100% 0,rgba(255,210,74,.55),transparent 70%),radial-gradient(560px 420px at 0 100%,rgba(255,170,140,.45),transparent 70%),var(--bg);background-attachment:fixed;color:var(--tx);min-height:100vh;overflow-x:hidden}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 110px}
+section{display:none}section.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
+h2{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:14px}
+h3{font-size:15px;font-weight:700;color:var(--mu);margin:24px 0 10px}
+.sub{color:var(--mu);margin:6px 0 20px;text-transform:capitalize}
+.glass{background:var(--card);border:1px solid var(--stroke);border-radius:22px;box-shadow:0 1px 2px rgba(27,63,214,.05),0 12px 30px rgba(27,63,214,.08)}
+.hero{display:flex;align-items:center;gap:18px;padding:22px;background:radial-gradient(260px 200px at 100% 0,rgba(255,210,74,.35),transparent 70%),linear-gradient(150deg,#1636c9,#3b7bff);color:#fff;border:0;border-radius:28px;box-shadow:0 22px 44px rgba(27,63,214,.35)}
+.ring{position:relative;width:112px;height:112px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .t{stroke:rgba(255,255,255,.2)}
+.ring .p{stroke:url(#g);stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1s}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:28px;line-height:1}.ring small{color:#c9d8ff;font-size:12px}
+.hero .info small{color:#c9d8ff;font-size:13px}
+.hero .info b{display:block;font-size:23px;margin:4px 0;line-height:1.15}
+.hero .info span{font-size:14px;color:#c9d8ff}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.mini{flex:none;width:112px;padding:12px;border-radius:18px}
+.mini .e{font-size:24px}.mini b{display:block;font-size:14px;margin-top:6px}.mini small{color:var(--mu);font-size:12px}
+.mini.cur,.row.cur{border-color:#3b7bff;box-shadow:0 0 0 2px #3b7bff,0 12px 30px rgba(59,123,255,.25)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:16px;border-radius:20px;color:var(--tx);font:inherit;text-align:left;cursor:pointer;display:block;width:100%}
+.tile:active{transform:scale(.97)}
+.tile .e{font-size:26px;display:block;margin-bottom:10px}.tile b{display:block}.tile small{color:var(--mu)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding:2px;scrollbar-width:none}
+.chip{flex:none;padding:9px 18px;border-radius:999px;border:1px solid var(--stroke);background:#fff;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(27,63,214,.06)}
+.chip.on{background:#1636c9;color:#ffd24a;border-color:#1636c9}
+.row{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;margin-bottom:10px}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
+.row b{display:block;font-size:16px}.row small{color:var(--mu)}
+.row .no{margin-left:auto;color:#b9c5e6;font-weight:800;font-size:18px}
+.empty{color:var(--mu);padding:20px 4px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 12px)}
+nav div{display:flex;width:100%;max-width:492px;padding:6px;gap:4px;border-radius:26px;background:rgba(255,255,255,.9);border:1px solid var(--stroke);box-shadow:0 12px 32px rgba(27,63,214,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:11px;font-weight:600;padding:9px 0;border-radius:20px;cursor:pointer}
+nav button span{display:block;font-size:20px;margin-bottom:2px}
+nav button.on{color:#ffd24a;background:#1636c9}
+button:focus-visible{outline:2px solid #3b7bff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.head .sub{margin:6px 0 0}
+.daybadge{flex:none;width:72px;border-radius:20px;background:#fff;text-align:center;overflow:hidden;box-shadow:0 1px 2px rgba(27,63,214,.05),0 12px 30px rgba(27,63,214,.12);border:1px solid var(--stroke)}
+.daybadge b{display:block;font-size:32px;line-height:1;padding-top:12px;font-weight:800}
+.daybadge small{display:block;margin-top:8px;padding:5px 0;background:#1636c9;color:#ffd24a;font-size:12px;font-weight:700;text-transform:capitalize}
+.picker{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(520px 340px at 100% 0,rgba(255,210,74,.55),transparent 70%),radial-gradient(560px 420px at 0 100%,rgba(255,170,140,.45),transparent 70%),var(--bg)}
+.picker.on{display:flex;animation:in .3s ease}
+.pbox{width:100%;max-width:480px;max-height:100%;overflow-y:auto}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.pbtn{padding:20px 0;border-radius:18px;border:1px solid var(--stroke);background:#fff;font:inherit;font-weight:800;font-size:20px;color:var(--tx);cursor:pointer;box-shadow:0 1px 2px rgba(27,63,214,.06),0 10px 24px rgba(27,63,214,.08)}
+.pbtn:active,.pbtn.on{background:#1636c9;color:#ffd24a;border-color:#1636c9}
+nav button i{font-style:normal}
+</style>
+</head>
+<body>
+<main>
+<section id="home" class="on">
+  <div class="head"><div><h1 id="hello">Привет!</h1><p class="sub" id="date"></p></div><div class="daybadge"><b id="dnum"></b><small id="dmon"></small></div></div>
+  <div class="hero glass" id="hero"></div>
+  <h3 data-t="today">Сегодня</h3>
+  <div class="strip" id="strip"></div>
+  <h3 data-t="quick">Быстрый доступ</h3>
+  <div class="grid">
+    <button class="tile glass" data-go="subs"><span class="e">🔄</span><b data-t="subs">Замены</b><small data-t="subsSub">что изменилось</small></button>
+    <button class="tile glass" data-go="contacts"><span class="e">👩‍🏫</span><b data-t="contacts">Контакты</b><small data-t="contactsSub">учителя и школа</small></button>
+  </div>
+</section>
+<section id="schedule"><h2 data-t="schedule">Расписание</h2><div class="chips" id="dayChips"></div><div id="lessons"></div></section>
+<section id="bells"><h2 data-t="bells">Звонки</h2><div id="bellList"></div></section>
+<section id="more"><h2 data-t="more">Ещё</h2><div class="row glass" id="changeCls" style="cursor:pointer"><div class="ico" style="background:#3b7bff1a">🎓</div><div><b data-t="myClass">Мой класс</b><small id="clsName"></small></div><span class="no">›</span></div><h3 data-t="language">Язык</h3><div class="chips" id="langChips"></div><h3 data-t="subs">Замены</h3><div id="subList"></div><h3 data-t="contacts">Контакты</h3><div id="contactList"></div></section>
+</main>
+
+<div class="picker" id="picker"><div class="pbox"><div class="chips" id="pickLang"></div><h2 data-t="pickClass">Выбери свой класс</h2><p class="sub" data-t="pickHint">Выбрать нужно один раз. Потом класс можно сменить в разделе «Ещё».</p><div class="pgrid" id="pgrid"></div></div></div>
+
+<nav><div>
+  <button data-tab="home" class="on"><span>🏠</span><i data-t="navHome">Главная</i></button>
+  <button data-tab="schedule"><span>📚</span><i data-t="navLessons">Уроки</i></button>
+  <button data-tab="bells"><span>🔔</span><i data-t="navBells">Звонки</i></button>
+  <button data-tab="more"><span>✨</span><i data-t="navMore">Ещё</i></button>
+</div></nav>
+
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#ffe9a3"/></linearGradient></defs></svg>
+
+<script>
+/* ====== ТВОИ ДАННЫЕ: меняй здесь ====== */
+// null = в это время урока нет (окно). Формат урока: ["Предмет","Учитель"]
+const SCHEDULE = {
+  "11G": {
+    "Пн": [null, ["Biologiya","Kulmatova U"], ["Kimyo","Tashpulatova N"], ["Uzb. t","Yoriyeva M / Pirnazarova M"], ["Fizika","Axtamova K"]],
+    "Вт": [["Kimyo","Tashpulatova N"], ["Jahon tar.","Xujamurodova S"], ["ChQBT","Sharipov J"], ["Astronomiya","Axtamova K"]],
+    "Ср": [["Informatika","Babajanova O / Boymirzayeva Z"], ["Ingliz tili","Raximova K / Malikova S"], ["Algebra","Quvondiqova G"], ["ChQBT","Sharipov J"], ["Uzb. t","Yoriyeva M / Pirnazarova M"], ["Jism. tarb.","Ganiyev U / Baratov O"], ["Geometriya","Quvondiqova G"]],
+    "Чт": [["O'zb. tar.","Xujamurodova S"], ["Tarbiya","Xasanova M"], ["Jism. tarb.","Ganiyev U / Baratov O"], ["Uzb. t","Yoriyeva M / Pirnazarova M"]],
+    "Пт": [["Biologiya","Kulmatova U"], ["Informatika","Babajanova O / Boymirzayeva Z"], ["Ingliz tili","Raximova K / Malikova S"], ["Algebra","Quvondiqova G"], ["Liter","Djabbarova M"], ["Geometriya","Quvondiqova G"], ["Tadbirkorlik","Bobomurodov B"]],
+    "Сб": [["Fizika","Axtamova K"], ["Liter","Djabbarova M"], ["Algebra","Quvondiqova G"], ["Rus tili","Djabbarova M"], ["Huquq","Xujamurodova S"]]
+  },
+  "10A": {
+    "Пн": [["Fizika","Axtamova K"], ["Ingliz tili","Raximova K"], ["Uzb. t","Yoriyeva M"], ["Liter","Djabbarova M"]],
+    "Вт": [["Liter","Djabbarova M"], ["Jism. tarb.","Ganiyev U"], ["Geometriya","Quvondiqova G"], ["Huquq","Xujamurodova S"], ["Algebra","Quvondiqova G"], ["Rus tili","Djabbarova M"]],
+    "Ср": [["Fizika","Axtamova K"], ["Huquq","Xujamurodova S"], ["Kimyo","Tashpulatova N"], ["Uzb. t","Yoriyeva M"], ["Biologiya","Kulmatova U"]],
+    "Чт": [["Biologiya","Kulmatova U"], ["Fizika","Axtamova K"], ["Geometriya","Quvondiqova G"], ["Liter","Djabbarova M"]],
+    "Пт": [["Informatika","Babajanova O"], ["Liter","Djabbarova M"], ["Geometriya","Quvondiqova G"], ["Biologiya","Kulmatova U"], ["Kimyo","Tashpulatova N"], ["Huquq","Xujamurodova S"]],
+    "Сб": [["Tarbiya","Xasanova M"], ["Kimyo","Tashpulatova N"], ["Ingliz tili","Raximova K"]]
+  },
+  "10B": {
+    "Пн": [["Kimyo","Tashpulatova N"], ["Geometriya","Quvondiqova G"], ["Jism. tarb.","Ganiyev U"], ["Astronomiya","Axtamova K"], ["Fizika","Axtamova K"], ["O'zb. tar.","Xujamurodova S"]],
+    "Вт": [["Geometriya","Quvondiqova G"], ["Liter","Djabbarova M"], ["Rus tili","Djabbarova M"], ["Astronomiya","Axtamova K"], ["O'zb. tar.","Xujamurodova S"]],
+    "Ср": [["Jahon tar.","Xujamurodova S"], ["Biologiya","Kulmatova U"], ["Uzb. t","Yoriyeva M"], ["Jism. tarb.","Ganiyev U"], ["O'zb. tar.","Xujamurodova S"]],
+    "Чт": [["Astronomiya","Axtamova K"], ["Huquq","Xujamurodova S"], ["Algebra","Quvondiqova G"], ["O'zb. tar.","Xujamurodova S"]],
+    "Пт": [["Geometriya","Quvondiqova G"], ["Ingliz tili","Raximova K"], ["Uzb. t","Yoriyeva M"], ["Rus tili","Djabbarova M"], ["Jahon tar.","Xujamurodova S"], ["Tarbiya","Xasanova M"]],
+    "Сб": [["Kimyo","Tashpulatova N"], ["Jism. tarb.","Ganiyev U"], ["Liter","Djabbarova M"]]
+  },
+  "11A": {
+    "Пн": [["Huquq","Xujamurodova S"], ["Jism. tarb.","Ganiyev U"], ["Ingliz tili","Raximova K"], ["O'zb. tar.","Xujamurodova S"]],
+    "Вт": [["O'zb. tar.","Xujamurodova S"], ["Ingliz tili","Raximova K"], ["Algebra","Quvondiqova G"], ["Uzb. t","Yoriyeva M"]],
+    "Ср": [["Uzb. t","Yoriyeva M"], ["Liter","Djabbarova M"], ["Geometriya","Quvondiqova G"], ["Fizika","Axtamova K"], ["Algebra","Quvondiqova G"]],
+    "Чт": [["Biologiya","Kulmatova U"], ["Tarbiya","Xasanova M"], ["Liter","Djabbarova M"], ["Jahon tar.","Xujamurodova S"], ["Ingliz tili","Raximova K"], ["Rus tili","Djabbarova M"]],
+    "Пт": [["Liter","Djabbarova M"], ["Biologiya","Kulmatova U"], ["Tarbiya","Xasanova M"], ["O'zb. tar.","Xujamurodova S"], ["Huquq","Xujamurodova S"], ["Ingliz tili","Raximova K"]],
+    "Сб": [["O'zb. tar.","Xujamurodova S"], ["Huquq","Xujamurodova S"], ["Jahon tar.","Xujamurodova S"], ["Ingliz tili","Raximova K"]]
+  },
+  "11B": {
+    "Пн": [["Jism. tarb.","Ganiyev U"], ["Ingliz tili","Raximova K"], ["O'zb. tar.","Xujamurodova S"], ["Huquq","Xujamurodova S"], ["Tarbiya","Xasanova M"]],
+    "Вт": [["Tarbiya","Xasanova M"], ["Jahon tar.","Xujamurodova S"], ["Jism. tarb.","Ganiyev U"], ["Geometriya","Quvondiqova G"], ["Ingliz tili","Raximova K"]],
+    "Ср": [["O'zb. tar.","Xujamurodova S"], ["Astronomiya","Axtamova K"], ["Jahon tar.","Xujamurodova S"], ["Ingliz tili","Raximova K"]],
+    "Чт": [["Tarbiya","Xasanova M"], ["Astronomiya","Axtamova K"], ["Rus tili","Djabbarova M"], ["Fizika","Axtamova K"], ["Huquq","Xujamurodova S"], ["Biologiya","Kulmatova U"]],
+    "Пт": [["O'zb. tar.","Xujamurodova S"], ["Rus tili","Djabbarova M"], ["Tarbiya","Xasanova M"], ["Ingliz tili","Raximova K"], ["Fizika","Axtamova K"], ["Huquq","Xujamurodova S"]],
+    "Сб": [["Ingliz tili","Raximova K"], ["Astronomiya","Axtamova K"], ["Kimyo","Tashpulatova N"]]
+  }
+};
+const BELLS = [["08:00","08:45"],["08:50","09:35"],["09:40","10:25"],["10:40","11:25"],["11:30","12:15"],["12:20","13:05"],["13:10","13:55"]];
+// Замены: добавляй строки в таком же виде
+const SUBS = [{ru:"Сегодня замен нет", uz:"Bugun almashtirishlar yo'q"}];
+const CONTACTS = [
+  {ru:"Секретарь школы", uz:"Maktab kotibi", info:"+998 00 000 00 00"},
+  {ru:"Завуч", uz:"Direktor o'rinbosari", info:"+998 00 000 00 01"}
+];
+/* ====================================== */
+
+const I18N = {
+  ru:{today:"Сегодня",quick:"Быстрый доступ",subs:"Замены",subsSub:"что изменилось",contacts:"Контакты",contactsSub:"учителя и школа",schedule:"Расписание",bells:"Звонки",more:"Ещё",myClass:"Мой класс",pickClass:"Выбери свой класс",pickHint:"Выбрать нужно один раз. Потом класс можно сменить в разделе «Ещё».",navHome:"Главная",navLessons:"Уроки",navBells:"Звонки",navMore:"Ещё",language:"Язык",
+    hello:"Привет",lessonsFrom:a=>`уроки с ${a}`,noLessons:"Сегодня уроков нет",weekend:"Сегодня выходной",rest:"Отдыхай!",ended:"Уроки закончились",goodRest:"Хорошего отдыха!",untilStart:"до начала",minsLeft:"мин осталось",nowGoing:"Сейчас идёт",nextLesson:"Следующий урок",
+    lessonAt:(n,t)=>`${n}-й урок, в ${t}`,lessonUntil:(n,t)=>`${n}-й урок, до ${t}`,lessonN:n=>`${n}-й урок`,then:"Дальше: ",noDay:"В этот день уроков нет 🎉",tapChange:", нажми, чтобы сменить",notChosen:"не выбран"},
+  uz:{today:"Bugun",quick:"Tezkor kirish",subs:"Almashtirishlar",subsSub:"nima o'zgardi",contacts:"Kontaktlar",contactsSub:"o'qituvchilar va maktab",schedule:"Dars jadvali",bells:"Qo'ng'iroqlar",more:"Yana",myClass:"Mening sinfim",pickClass:"Sinfingni tanla",pickHint:"Bir marta tanlash kifoya. Keyin «Yana» bo'limida o'zgartirish mumkin.",navHome:"Asosiy",navLessons:"Darslar",navBells:"Qo'ng'iroq",navMore:"Yana",language:"Til",
+    hello:"Salom",lessonsFrom:a=>`darslar ${a} da boshlanadi`,noLessons:"Bugun dars yo'q",weekend:"Bugun dam olish kuni",rest:"Dam oling!",ended:"Darslar tugadi",goodRest:"Yaxshi dam oling!",untilStart:"boshlanishigacha",minsLeft:"daqiqa qoldi",nowGoing:"Hozir davom etmoqda",nextLesson:"Keyingi dars",
+    lessonAt:(n,t)=>`${n}-dars, ${t} da`,lessonUntil:(n,t)=>`${n}-dars, ${t} gacha`,lessonN:n=>`${n}-dars`,then:"Keyingisi: ",noDay:"Bu kunda dars yo'q 🎉",tapChange:", almashtirish uchun bosing",notChosen:"tanlanmagan"}
+};
+const SUBJ_RU = {"Kimyo":"Химия","Biologiya":"Биология","Fizika":"Физика","Informatika":"Информатика","Algebra":"Алгебра","Geometriya":"Геометрия","Ingliz tili":"Английский язык","Liter":"Литература","Rus tili":"Русский язык","Uzb. t":"Узбекский язык","O'zb. tar.":"История Узбекистана","Jahon tar.":"Всемирная история","Jism. tarb.":"Физкультура","ChQBT":"НВП","Astronomiya":"Астрономия","Tarbiya":"Воспитание","Huquq":"Право","Tadbirkorlik":"Предпринимательство"};
+const WD = {ru:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],uz:["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"]};
+const MON = {ru:["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"],uz:["yan","fev","mar","apr","may","iyn","iyl","avg","sen","okt","noy","dek"]};
+const ICONS = {"Kimyo":["🧪","#2ecc9a"],"Biologiya":["🌿","#34c759"],"Fizika":["⚛️","#5a8bff"],"Informatika":["💻","#7c5cff"],"Algebra":["📐","#7c5cff"],"Geometriya":["📏","#5a8bff"],"Ingliz tili":["🇬🇧","#4aa8ff"],"Liter":["📖","#ff9f5a"],"Rus tili":["✏️","#ff6b8b"],"Uzb. t":["✏️","#ff6b8b"],"O'zb. tar.":["🏛️","#c9a24b"],"Jahon tar.":["🌍","#27b8ff"],"Jism. tarb.":["⚽","#3ddc97"],"ChQBT":["🎖️","#8a8f4a"],"Astronomiya":["🔭","#7c5cff"],"Tarbiya":["🤝","#ff9f5a"],"Huquq":["⚖️","#c9a24b"],"Tadbirkorlik":["💼","#ffb020"]};
+const ic = n => ICONS[n] || ["📘","#3b7bff"];
+const tg = window.Telegram && Telegram.WebApp;
+if (tg){ tg.ready(); tg.expand(); try{ tg.setHeaderColor("#eaf1ff"); tg.setBackgroundColor("#eaf1ff"); }catch(e){} }
+const $ = id => document.getElementById(id);
+const DAYS = ["Пн","Вт","Ср","Чт","Пт","Сб"];
+const DAYN = {ru:DAYS, uz:["Du","Se","Ch","Pa","Ju","Sh"]};
+const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+const pad = n => ("0"+n).slice(-2);
+const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+
+let lang = null, cls = null;
+try { lang = localStorage.getItem("lang"); cls = localStorage.getItem("schoolClass"); } catch(e){}
+if (lang !== "ru" && lang !== "uz") lang = (u && u.language_code === "uz") ? "uz" : "ru";
+if (!SCHEDULE[cls]) cls = null;
+if (!cls && Object.keys(SCHEDULE).length === 1) cls = Object.keys(SCHEDULE)[0];
+const wd = new Date().getDay();
+let day = DAYS[wd === 0 ? 0 : wd-1];
+
+const T = (k, ...a) => { const v = I18N[lang][k]; return typeof v === "function" ? v(...a) : v; };
+const subj = n => lang === "ru" ? (SUBJ_RU[n] || n) : n;
+
+function tab(id){
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("on", s.id === id));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === id));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.tab));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => tab("more"));
+
+function chips(box, items, active, on, lab){
+  box.innerHTML = "";
+  items.forEach(v => { const b = document.createElement("button"); b.className = "chip"+(v===active?" on":""); b.textContent = lab ? lab(v) : v; b.onclick = () => on(v); box.appendChild(b); });
+}
+function nowInfo(){
+  const d = new Date(), mins = d.getHours()*60+d.getMinutes(), dn = DAYS[d.getDay()-1];
+  return {d, mins, dn, list: dn && cls ? (SCHEDULE[cls][dn] || []) : []};
+}
+function renderSchedule(){
+  chips($("dayChips"), DAYS, day, v => { day = v; renderSchedule(); }, v => DAYN[lang][DAYS.indexOf(v)]);
+  const {mins, dn} = nowInfo(), list = cls ? (SCHEDULE[cls][day] || []) : [];
+  $("lessons").innerHTML = list.some(Boolean) ? list.map((l,i) => {
+    if (!l) return "";
+    const [a,b] = BELLS[i], [e,c] = ic(l[0]);
+    const cur = dn === day && mins >= toMin(a) && mins < toMin(b);
+    return `<div class="row glass${cur?" cur":""}"><div class="ico" style="background:${c}26">${e}</div><div><b>${subj(l[0])}</b><small>${a} – ${b}</small></div><span class="no">${i+1}</span></div>`;
+  }).join("") : `<p class="empty">${T("noDay")}</p>`;
+}
+function renderHome(){
+  const {d, mins, dn, list} = nowInfo();
+  $("hello").textContent = T("hello") + (u && u.first_name ? ", " + u.first_name : "") + "!";
+  $("date").textContent = WD[lang][d.getDay()] + (cls ? " · " + cls : "") + ", " + T("lessonsFrom", BELLS[0][0]);
+  $("dnum").textContent = d.getDate();
+  $("dmon").textContent = MON[lang][d.getMonth()];
+  let big = "–", unit = "", title = T("ended"), sub = T("goodRest"), pct = 0;
+  if (!list.some(Boolean)){ title = dn ? T("noLessons") : T("weekend"); sub = T("rest"); }
+  for (let i = 0; i < list.length; i++){
+    if (!list[i]) continue;
+    const s = toMin(BELLS[i][0]), e = toMin(BELLS[i][1]), name = subj(list[i][0]);
+    if (mins < s){ big = pad(Math.floor((s-mins)/60))+":"+pad((s-mins)%60); unit = T("untilStart"); title = name; sub = T("lessonAt", i+1, BELLS[i][0]); break; }
+    if (mins < e){ const nx = list.slice(i+1).find(Boolean); big = e-mins; unit = T("minsLeft"); pct = (mins-s)/(e-s); title = name; sub = T("lessonUntil", i+1, BELLS[i][1]) + (nx ? ". " + T("then") + subj(nx[0]) : ""); break; }
+  }
+  $("hero").innerHTML = `<div class="ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle class="t" cx="56" cy="56" r="50"/><circle class="p" cx="56" cy="56" r="50" style="stroke-dashoffset:${314*(1-pct)}"/></svg><div><b>${big}</b><small>${unit}</small></div></div><div class="info"><small>${pct ? T("nowGoing") : T("nextLesson")}</small><b>${title}</b><span>${sub}</span></div>`;
+  $("strip").innerHTML = list.some(Boolean) ? list.map((l,i) => {
+    if (!l) return "";
+    const [e] = ic(l[0]), cur = mins >= toMin(BELLS[i][0]) && mins < toMin(BELLS[i][1]);
+    return `<div class="mini glass${cur?" cur":""}"><div class="e">${e}</div><b>${subj(l[0])}</b><small>${BELLS[i][0]}</small></div>`;
+  }).join("") : `<p class="empty">${T("noLessons")}</p>`;
+}
+function renderBells(){
+  const {mins} = nowInfo();
+  $("bellList").innerHTML = BELLS.map((b,i) => `<div class="row glass${mins>=toMin(b[0])&&mins<toMin(b[1])?" cur":""}"><div class="ico" style="background:#3b7bff1a">${i+1}</div><div><b>${b[0]} – ${b[1]}</b><small>${T("lessonN", i+1)}</small></div></div>`).join("");
+}
+function renderLists(){
+  $("subList").innerHTML = SUBS.map(s => `<div class="row glass"><div class="ico" style="background:#3b7bff1a">🔄</div><b>${s[lang]}</b></div>`).join("");
+  $("contactList").innerHTML = CONTACTS.map(c => `<div class="row glass"><div class="ico" style="background:#3b7bff1a">👩‍🏫</div><div><b>${c[lang]}</b><small>${c.info}</small></div></div>`).join("");
+}
+function applyStatic(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = T(e.dataset.t));
+  ["pickLang","langChips"].forEach(id => chips($(id), ["ru","uz"], lang, setLang, v => v === "ru" ? "Русский" : "O'zbekcha"));
+}
+function renderAll(){
+  renderSchedule(); renderHome(); renderBells(); renderLists();
+  $("clsName").textContent = cls ? cls + T("tapChange") : T("notChosen");
+}
+function setLang(l){
+  lang = l; try{ localStorage.setItem("lang", l); }catch(e){}
+  applyStatic(); renderAll();
+}
+function openPicker(){
+  $("pgrid").innerHTML = Object.keys(SCHEDULE).sort((a,b) => a.localeCompare(b, undefined, {numeric:true})).map(c => `<button class="pbtn${c===cls?" on":""}" data-c="${c}">${c}</button>`).join("");
+  $("picker").classList.add("on");
+  $("pgrid").querySelectorAll("button").forEach(b => b.onclick = () => {
+    cls = b.dataset.c; try{ localStorage.setItem("schoolClass", cls); }catch(e){}
+    $("picker").classList.remove("on"); renderAll(); tab("home");
+  });
+}
+$("changeCls").onclick = openPicker;
+applyStatic(); renderAll(); setInterval(renderAll, 30000);
+if (!cls) openPicker();
+</script>
+</body>
+</html>
