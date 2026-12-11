@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Школьный помощник</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --paper:#f6f4ec; --ink:#1d2a5b; --muted:#6b7190; --line:#d9dcea; --card:#ffffff;
+  --accent:#d6453d; --soft:#e9ecfa;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{--paper:#141829; --ink:#e8ebff; --muted:#9aa1c4; --line:#2a3050; --card:#1d2238; --accent:#ff7a6e; --soft:#262c4a; color-scheme: dark;}
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  background:var(--paper); color:var(--ink);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:24px 24px; background-position:-1px -1px;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+}
+main{max-width:520px;margin:0 auto;padding:20px 16px 32px;background:linear-gradient(var(--paper),var(--paper)) padding-box;min-height:100vh;border-left:2px solid var(--accent);margin-left:max(12px,calc(50% - 260px))}
+h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:800;margin-bottom:14px}
+.sub{color:var(--muted);margin:4px 0 18px;font-size:15px}
+.now{background:var(--ink);color:var(--paper);border-radius:18px;padding:18px;margin-bottom:18px}
+.now small{opacity:.75;font-size:13px}
+.now b{display:block;font-size:24px;margin:4px 0 2px}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.tile:active{transform:scale(.97)}
+.tile span{font-size:30px}
+.tile b{font-size:16px}
+.tile em{font-style:normal;color:var(--muted);font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.row{display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px}
+.row.cur{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.n{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;flex:none}
+.row div b{display:block}
+.row div small{color:var(--muted)}
+.empty{color:var(--muted);padding:18px 4px}
+.hidden{display:none}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+
+<section id="home">
+  <h1>Школьный помощник</h1>
+  <p class="sub" id="hello">Выбери, что нужно</p>
+  <div class="now" id="now"></div>
+  <div class="grid">
+    <button class="tile" data-go="schedule"><span>📚</span><div><b>Расписание</b><br><em>по классам и дням</em></div></button>
+    <button class="tile" data-go="bells"><span>🔔</span><div><b>Звонки</b><br><em>время уроков</em></div></button>
+    <button class="tile" data-go="subs"><span>🔄</span><div><b>Замены</b><br><em>что изменилось</em></div></button>
+    <button class="tile" data-go="contacts"><span>👩‍🏫</span><div><b>Контакты</b><br><em>учителя и школа</em></div></button>
+  </div>
+</section>
+
+<section id="schedule" class="hidden">
+  <h2>Расписание</h2>
+  <div class="chips" id="classChips"></div>
+  <div class="chips" id="dayChips"></div>
+  <div id="lessons"></div>
+</section>
+
+<section id="bells" class="hidden"><h2>Расписание звонков</h2><div id="bellList"></div></section>
+
+<section id="subs" class="hidden"><h2>Замены</h2><div id="subList"></div></section>
+
+<section id="contacts" class="hidden"><h2>Контакты</h2><div id="contactList"></div></section>
+
+</main>
+
+<script>
+/* ====== ТВОИ ДАННЫЕ: меняй здесь ====== */
+const SCHEDULE = {
+  "5А": {
+    "Пн": ["Математика","Русский язык","История","Физкультура"],
+    "Вт": ["Литература","Английский","Биология","Математика"],
+    "Ср": ["Русский язык","География","Музыка","Математика"],
+    "Чт": ["Английский","История","Физкультура","Литература"],
+    "Пт": ["Математика","Биология","Русский язык","Технология"]
+  },
+  "5Б": {
+    "Пн": ["Русский язык","Математика","Физкультура","История"],
+    "Вт": ["Биология","Литература","Математика","Английский"],
+    "Ср": ["Математика","Музыка","Русский язык","География"],
+    "Чт": ["История","Английский","Литература","Физкультура"],
+    "Пт": ["Технология","Математика","Биология","Русский язык"]
+  }
+};
+const BELLS = [["08:30","09:15"],["09:25","10:10"],["10:25","11:10"],["11:25","12:10"],["12:20","13:05"],["13:15","14:00"]];
+const SUBS = [{text:"Сегодня замен нет"}];
+const CONTACTS = [
+  {name:"Секретарь школы", info:"+998 00 000 00 00"},
+  {name:"Завуч", info:"+998 00 000 00 01"}
+];
+/* ====================================== */
+
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const $ = id => document.getElementById(id);
+const DAYS = ["Пн","Вт","Ср","Чт","Пт"];
+const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+let cls = Object.keys(SCHEDULE)[0];
+let day = DAYS[Math.min(Math.max(new Date().getDay()-1,0),4)];
+try { cls = localStorage.getItem("cls") || cls; } catch(e){}
+if (!SCHEDULE[cls]) cls = Object.keys(SCHEDULE)[0];
+
+function show(id){
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== id));
+  if (tg) { id === "home" ? tg.BackButton.hide() : tg.BackButton.show(); }
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+if (tg) tg.BackButton.onClick(() => show("home"));
+
+function chips(box, items, active, on){
+  box.innerHTML = "";
+  items.forEach(v => {
+    const b = document.createElement("button");
+    b.className = "chip" + (v === active ? " on" : "");
+    b.textContent = v; b.onclick = () => on(v);
+    box.appendChild(b);
+  });
+}
+function renderSchedule(){
+  chips($("classChips"), Object.keys(SCHEDULE), cls, v => { cls = v; try{localStorage.setItem("cls",v)}catch(e){} renderSchedule(); renderNow(); });
+  chips($("dayChips"), DAYS, day, v => { day = v; renderSchedule(); });
+  const list = (SCHEDULE[cls] || {})[day] || [];
+  const now = new Date(), mins = now.getHours()*60+now.getMinutes();
+  const today = DAYS[now.getDay()-1] === day;
+  $("lessons").innerHTML = list.length ? list.map((l,i) => {
+    const [a,b] = BELLS[i] || ["",""];
+    const cur = today && a && mins >= toMin(a) && mins < toMin(b);
+    return `<div class="row${cur?" cur":""}"><div class="n">${i+1}</div><div><b>${l}</b><small>${a} – ${b}</small></div></div>`;
+  }).join("") : '<p class="empty">В этот день уроков нет</p>';
+}
+function renderNow(){
+  const d = new Date(), mins = d.getHours()*60+d.getMinutes(), dn = DAYS[d.getDay()-1];
+  const list = dn ? (SCHEDULE[cls][dn] || []) : [];
+  let html = `<small>Класс ${cls}</small><b>Уроков больше нет</b><small>Хорошего отдыха!</small>`;
+  if (!list.length) html = `<small>Класс ${cls}</small><b>Сегодня выходной</b><small>Уроков нет</small>`;
+  let pct = 0;
+  for (let i = 0; i < list.length; i++){
+    const [a,b] = BELLS[i], s = toMin(a), e = toMin(b);
+    if (mins < s){ html = `<small>Дальше, в ${a}</small><b>${list[i]}</b><small>${i+1}-й урок</small>`; break; }
+    if (mins < e){ pct = (mins-s)/(e-s)*100; html = `<small>Сейчас идёт, до ${b}</small><b>${list[i]}</b><small>${i+1}-й урок</small>`; break; }
+  }
+  $("now").innerHTML = html + `<div class="bar"><i style="width:${pct}%"></i></div>`;
+}
+$("bellList").innerHTML = BELLS.map((b,i) => `<div class="row"><div class="n">${i+1}</div><div><b>${b[0]} – ${b[1]}</b></div></div>`).join("");
+$("subList").innerHTML = SUBS.map(s => `<div class="row"><div><b>${s.text}</b></div></div>`).join("");
+$("contactList").innerHTML = CONTACTS.map(c => `<div class="row"><div><b>${c.name}</b><small>${c.info}</small></div></div>`).join("");
+
+const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+if (user && user.first_name) $("hello").textContent = "Привет, " + user.first_name + "! Выбери, что нужно";
+renderSchedule(); renderNow(); setInterval(renderNow, 60000);
+</script>
+</body>
+</html>
