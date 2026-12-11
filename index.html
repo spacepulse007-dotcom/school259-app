@@ -27,19 +27,20 @@ h3{font-size:15px;font-weight:700;color:var(--mu);margin:24px 0 10px}
 .ring .t{stroke:rgba(255,255,255,.2)}
 .ring .p{stroke:url(#g);stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1s}
 .ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring b{font-size:28px;line-height:1}.ring small{color:#c9d8ff;font-size:12px}
+.ring b{font-size:28px;line-height:1}.ring small{color:#c9d8ff;font-size:11px;max-width:86px;line-height:1.15;overflow-wrap:anywhere}
 .hero .info small{color:#c9d8ff;font-size:13px}
-.hero .info b{display:block;font-size:23px;margin:4px 0;line-height:1.15}
+.hero .info{min-width:0}
+.hero .info b{display:block;font-size:clamp(18px,5.6vw,23px);margin:4px 0;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
 .hero .info span{font-size:14px;color:#c9d8ff}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
-.mini{flex:none;width:112px;padding:12px;border-radius:18px}
-.mini .e{font-size:24px}.mini b{display:block;font-size:14px;margin-top:6px}.mini small{color:var(--mu);font-size:12px}
+.mini{flex:none;min-width:112px;max-width:170px;width:auto;padding:12px 14px 12px 12px;border-radius:18px}
+.mini .e{font-size:24px}.mini b{display:block;font-size:14px;margin-top:6px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.mini small{color:var(--mu);font-size:12px}
 .mini.cur,.row.cur{border-color:#3b7bff;box-shadow:0 0 0 2px #3b7bff,0 12px 30px rgba(59,123,255,.25)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{padding:16px;border-radius:20px;color:var(--tx);font:inherit;text-align:left;cursor:pointer;display:block;width:100%}
 .tile:active{transform:scale(.97)}
-.tile .e{font-size:26px;display:block;margin-bottom:10px}.tile b{display:block}.tile small{color:var(--mu)}
+.tile .e{font-size:26px;display:block;margin-bottom:10px}.tile b{display:block;overflow-wrap:anywhere;hyphens:auto}.tile small{color:var(--mu);display:block;overflow-wrap:anywhere}
 .chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding:2px;scrollbar-width:none}
 .chip{flex:none;padding:9px 18px;border-radius:999px;border:1px solid var(--stroke);background:#fff;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(27,63,214,.06)}
 .chip.on{background:#1636c9;color:#ffd24a;border-color:#1636c9}
@@ -94,10 +95,6 @@ textarea.in{min-height:92px;resize:vertical}
   <div class="chips" id="admClass"></div><div class="chips" id="admDay"></div>
   <div id="admSlots"></div>
   <div class="row glass" style="padding:10px;gap:8px"><input class="in" id="newCls" placeholder="Новый класс, например 10A"><button class="chip" id="addCls">Добавить</button></div>
-  <h3>Замены (по строке, формат «11G: текст», без класса значит для всех)</h3>
-  <textarea class="in" id="admSubs"></textarea>
-  <h3>Объявления (по строке)</h3>
-  <textarea class="in" id="admNews"></textarea>
   <button class="pbtn" id="admSave" style="width:100%;margin-top:16px">Сохранить</button>
   <p class="sub" id="admMsg"></p><datalist id="subjList"></datalist>
 </section>
@@ -118,13 +115,21 @@ textarea.in{min-height:92px;resize:vertical}
 /* ====== ТВОИ ДАННЫЕ: меняй здесь ====== */
 // null = в это время урока нет (окно). Формат урока: ["Предмет","Учитель"]
 let SCHEDULE = {
-  "11G": {
-    "Пн": [null, ["Biologiya","Kulmatova U"], ["Kimyo","Tashpulatova N"], ["Uzb. t","Yoriyeva M / Pirnazarova M"], ["Fizika","Axtamova K"]],
-    "Вт": [["Kimyo","Tashpulatova N"], ["Jahon tar.","Xujamurodova S"], ["ChQBT","Sharipov J"], ["Astronomiya","Axtamova K"]],
-    "Ср": [["Informatika","Babajanova O / Boymirzayeva Z"], ["Ingliz tili","Raximova K / Malikova S"], ["Algebra","Quvondiqova G"], ["ChQBT","Sharipov J"], ["Uzb. t","Yoriyeva M / Pirnazarova M"], ["Jism. tarb.","Ganiyev U / Baratov O"], ["Geometriya","Quvondiqova G"]],
-    "Чт": [["O'zb. tar.","Xujamurodova S"], ["Tarbiya","Xasanova M"], ["Jism. tarb.","Ganiyev U / Baratov O"], ["Uzb. t","Yoriyeva M / Pirnazarova M"]],
-    "Пт": [["Biologiya","Kulmatova U"], ["Informatika","Babajanova O / Boymirzayeva Z"], ["Ingliz tili","Raximova K / Malikova S"], ["Algebra","Quvondiqova G"], ["Liter","Djabbarova M"], ["Geometriya","Quvondiqova G"], ["Tadbirkorlik","Bobomurodov B"]],
-    "Сб": [["Fizika","Axtamova K"], ["Liter","Djabbarova M"], ["Algebra","Quvondiqova G"], ["Rus tili","Djabbarova M"], ["Huquq","Xujamurodova S"]]
+  "9A": {
+    "Пн": [["Biologiya","Kulmatova U"], ["Uzb. t","Yoriyeva M"], ["Informatika","Babajanova O"], ["Jism. tarb.","Ganiyev U"], ["Rus tili","Djabbarova M"]],
+    "Вт": [["Liter","Djabbarova M"], ["Informatika","Babajanova O"], ["Algebra","Quvondiqova G"], ["Jahon tar.","Xujamurodova S"], ["Rus tili","Djabbarova M"], ["O'zb. tar.","Xujamurodova S"]],
+    "Ср": [["Geometriya","Quvondiqova G"], ["Kimyo","Tashpulatova N"], ["O'zb. tar.","Xujamurodova S"], ["Rus tili","Djabbarova M"], ["Jism. tarb.","Ganiyev U"], ["Tadbirkorlik","Bobomurodov B"]],
+    "Чт": [["Huquq","Xujamurodova S"], ["Rus tili","Djabbarova M"], ["Ingliz tili","Raximova K"], ["Fizika","Axtamova K"], ["Geometriya","Quvondiqova G"]],
+    "Пт": [["Rus tili","Djabbarova M"], ["Fizika","Axtamova K"], ["Jism. tarb.","Ganiyev U"], ["Informatika","Babajanova O"], ["Tarbiya","Xasanova M"]],
+    "Сб": [["Tadbirkorlik","Bobomurodov B"], ["Huquq","Xujamurodova S"], ["Biologiya","Kulmatova U"], ["Geometriya","Quvondiqova G"]]
+  },
+  "9B": {
+    "Пн": [["Uzb. t","Yoriyeva M"], ["Jahon tar.","Xujamurodova S"], ["Algebra","Quvondiqova G"], ["Jism. tarb.","Ganiyev U"]],
+    "Вт": [["Fizika","Axtamova K"], ["Tadbirkorlik","Bobomurodov B"], ["Rus tili","Djabbarova M"], ["Liter","Djabbarova M"], ["Uzb. t","Yoriyeva M"], ["Astronomiya","Axtamova K"]],
+    "Ср": [["Jahon tar.","Xujamurodova S"], ["Tarbiya","Xasanova M"], ["Rus tili","Djabbarova M"], ["Fizika","Axtamova K"], ["Uzb. t","Yoriyeva M"]],
+    "Чт": [["Kimyo","Tashpulatova N"], ["O'zb. tar.","Xujamurodova S"], ["Rus tili","Djabbarova M"], ["Jahon tar.","Xujamurodova S"], ["Uzb. t","Yoriyeva M"], ["Liter","Djabbarova M"]],
+    "Пт": [["Ingliz tili","Raximova K"], ["Biologiya","Kulmatova U"], ["Jism. tarb.","Ganiyev U"], ["Liter","Djabbarova M"], ["Geometriya","Quvondiqova G"]],
+    "Сб": [["Algebra","Quvondiqova G"], ["Fizika","Axtamova K"], ["Uzb. t","Yoriyeva M"], ["Jism. tarb.","Ganiyev U"]]
   },
   "10A": {
     "Пн": [["Fizika","Axtamova K"], ["Ingliz tili","Raximova K"], ["Uzb. t","Yoriyeva M"], ["Liter","Djabbarova M"]],
@@ -157,6 +162,14 @@ let SCHEDULE = {
     "Чт": [["Tarbiya","Xasanova M"], ["Astronomiya","Axtamova K"], ["Rus tili","Djabbarova M"], ["Fizika","Axtamova K"], ["Huquq","Xujamurodova S"], ["Biologiya","Kulmatova U"]],
     "Пт": [["O'zb. tar.","Xujamurodova S"], ["Rus tili","Djabbarova M"], ["Tarbiya","Xasanova M"], ["Ingliz tili","Raximova K"], ["Fizika","Axtamova K"], ["Huquq","Xujamurodova S"]],
     "Сб": [["Ingliz tili","Raximova K"], ["Astronomiya","Axtamova K"], ["Kimyo","Tashpulatova N"]]
+  },
+  "11G": {
+    "Пн": [null, ["Biologiya","Kulmatova U"], ["Kimyo","Tashpulatova N"], ["Uzb. t","Yoriyeva M / Pirnazarova M"], ["Fizika","Axtamova K"]],
+    "Вт": [["Kimyo","Tashpulatova N"], ["Jahon tar.","Xujamurodova S"], ["ChQBT","Sharipov J"], ["Astronomiya","Axtamova K"]],
+    "Ср": [["Informatika","Babajanova O / Boymirzayeva Z"], ["Ingliz tili","Raximova K / Malikova S"], ["Algebra","Quvondiqova G"], ["ChQBT","Sharipov J"], ["Uzb. t","Yoriyeva M / Pirnazarova M"], ["Jism. tarb.","Ganiyev U / Baratov O"], ["Geometriya","Quvondiqova G"]],
+    "Чт": [["O'zb. tar.","Xujamurodova S"], ["Tarbiya","Xasanova M"], ["Jism. tarb.","Ganiyev U / Baratov O"], ["Uzb. t","Yoriyeva M / Pirnazarova M"]],
+    "Пт": [["Biologiya","Kulmatova U"], ["Informatika","Babajanova O / Boymirzayeva Z"], ["Ingliz tili","Raximova K / Malikova S"], ["Algebra","Quvondiqova G"], ["Liter","Djabbarova M"], ["Geometriya","Quvondiqova G"], ["Tadbirkorlik","Bobomurodov B"]],
+    "Сб": [["Fizika","Axtamova K"], ["Liter","Djabbarova M"], ["Algebra","Quvondiqova G"], ["Rus tili","Djabbarova M"], ["Huquq","Xujamurodova S"]]
   }
 };
 const BELLS = [["08:00","08:45"],["08:50","09:35"],["09:40","10:25"],["10:40","11:25"],["11:30","12:15"],["12:20","13:05"],["13:10","13:55"]];
@@ -173,7 +186,7 @@ const I18N = {
     hello:"Привет",lessonsFrom:a=>`уроки с ${a}`,noLessons:"Сегодня уроков нет",weekend:"Сегодня выходной",rest:"Отдыхай!",ended:"Уроки закончились",goodRest:"Хорошего отдыха!",untilStart:"до начала",minsLeft:"мин осталось",nowGoing:"Сейчас идёт",nextLesson:"Следующий урок",
     lessonAt:(n,t)=>`${n}-й урок, в ${t}`,lessonUntil:(n,t)=>`${n}-й урок, до ${t}`,lessonN:n=>`${n}-й урок`,then:"Дальше: ",noDay:"В этот день уроков нет 🎉",tomorrow:"завтра",firstLesson:d=>`Первый урок, ${d}`,tapChange:", нажми, чтобы сменить",notChosen:"не выбран"},
   uz:{today:"Bugun",quick:"Tezkor kirish",subs:"Almashtirishlar",subsSub:"nima o'zgardi",contacts:"Kontaktlar",contactsSub:"o'qituvchilar va maktab",schedule:"Dars jadvali",bells:"Qo'ng'iroqlar",more:"Yana",myClass:"Mening sinfim",pickClass:"Sinfingni tanla",pickHint:"Bir marta tanlash kifoya. Keyin «Yana» bo'limida o'zgartirish mumkin.",navHome:"Asosiy",navLessons:"Darslar",navBells:"Qo'ng'iroq",navMore:"Yana",language:"Til",
-    hello:"Salom",lessonsFrom:a=>`darslar ${a} da boshlanadi`,noLessons:"Bugun dars yo'q",weekend:"Bugun dam olish kuni",rest:"Dam oling!",ended:"Darslar tugadi",goodRest:"Yaxshi dam oling!",untilStart:"boshlanishigacha",minsLeft:"daqiqa qoldi",nowGoing:"Hozir davom etmoqda",nextLesson:"Keyingi dars",
+    hello:"Salom",lessonsFrom:a=>`darslar ${a} da boshlanadi`,noLessons:"Bugun dars yo'q",weekend:"Bugun dam olish kuni",rest:"Dam oling!",ended:"Darslar tugadi",goodRest:"Yaxshi dam oling!",untilStart:"boshlanguncha",minsLeft:"daqiqa qoldi",nowGoing:"Hozir davom etmoqda",nextLesson:"Keyingi dars",
     lessonAt:(n,t)=>`${n}-dars, ${t} da`,lessonUntil:(n,t)=>`${n}-dars, ${t} gacha`,lessonN:n=>`${n}-dars`,then:"Keyingisi: ",noDay:"Bu kunda dars yo'q 🎉",tomorrow:"ertaga",firstLesson:d=>`Birinchi dars, ${d}`,tapChange:", almashtirish uchun bosing",notChosen:"tanlanmagan"}
 };
 const SUBJ_RU = {"Kimyo":"Химия","Biologiya":"Биология","Fizika":"Физика","Informatika":"Информатика","Algebra":"Алгебра","Geometriya":"Геометрия","Ingliz tili":"Английский","Liter":"Литература","Rus tili":"Русский язык","Uzb. t":"Узбекский язык","O'zb. tar.":"История Узбекистана","Jahon tar.":"Всемирная история","Jism. tarb.":"Физкультура","ChQBT":"НВП","Astronomiya":"Астрономия","Tarbiya":"Воспитание","Huquq":"Право","Tadbirkorlik":"Бизнес"};
@@ -372,8 +385,7 @@ function admRender(){
 $("admRow").onclick = () => {
   draft = JSON.parse(JSON.stringify(SCHEDULE)); aCls = cls && draft[cls] ? cls : null;
   $("subjList").innerHTML = Object.keys(ICONS).map(k => `<option value="${esc(k)}">`).join("");
-  $("admSubs").value = (SUBS_REMOTE || []).map(x => x.cls ? x.cls + ": " + x.text : x.text).join("\n");
-  $("admNews").value = NEWS.join("\n"); $("admMsg").textContent = "";
+  $("admMsg").textContent = "";
   admRender(); tab("admin");
 };
 $("addCls").onclick = () => {
@@ -381,9 +393,7 @@ $("addCls").onclick = () => {
   if (n && !draft[n]){ draft[n] = {}; aCls = n; $("newCls").value = ""; admRender(); }
 };
 $("admSave").onclick = async () => {
-  const lines = id => $(id).value.split("\n").map(x => x.trim()).filter(Boolean);
-  const subs = lines("admSubs").map(l => { const m = l.match(/^(\S+?):\s*(.+)$/); return m && draft[m[1]] ? {cls: m[1], text: m[2]} : {cls: "", text: l}; });
-  const news = lines("admNews");
+  const subs = SUBS_REMOTE || [], news = NEWS;
   Object.values(draft).forEach(days => Object.keys(days).forEach(d => { const a = days[d]; while (a.length && !a[a.length-1]) a.pop(); }));
   $("admMsg").textContent = "Сохраняю…";
   try{
