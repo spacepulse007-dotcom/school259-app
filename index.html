@@ -68,6 +68,8 @@ button:focus-visible{outline:2px solid #3b7bff;outline-offset:2px}
 .pbtn{padding:20px 0;border-radius:18px;border:1px solid var(--stroke);background:#fff;font:inherit;font-weight:800;font-size:20px;color:var(--tx);cursor:pointer;box-shadow:0 1px 2px rgba(27,63,214,.06),0 10px 24px rgba(27,63,214,.08)}
 .pbtn:active,.pbtn.on{background:#1636c9;color:#ffd24a;border-color:#1636c9}
 nav button i{font-style:normal}
+.in{width:100%;padding:11px 13px;border-radius:14px;border:1px solid var(--stroke);background:#fff;font:inherit;color:var(--tx)}
+textarea.in{min-height:92px;resize:vertical}
 </style>
 </head>
 <body>
@@ -75,6 +77,7 @@ nav button i{font-style:normal}
 <section id="home" class="on">
   <div class="head"><div><h1 id="hello">Привет!</h1><p class="sub" id="date"></p></div><div class="daybadge"><b id="dnum"></b><small id="dmon"></small></div></div>
   <div class="hero glass" id="hero"></div>
+  <div id="news" style="margin-top:14px"></div>
   <h3 data-t="today">Сегодня</h3>
   <div class="strip" id="strip"></div>
   <h3 data-t="quick">Быстрый доступ</h3>
@@ -85,7 +88,19 @@ nav button i{font-style:normal}
 </section>
 <section id="schedule"><h2 data-t="schedule">Расписание</h2><div class="chips" id="dayChips"></div><div id="lessons"></div></section>
 <section id="bells"><h2 data-t="bells">Звонки</h2><div id="bellList"></div></section>
-<section id="more"><h2 data-t="more">Ещё</h2><div class="row glass" id="changeCls" style="cursor:pointer"><div class="ico" style="background:#3b7bff1a">🎓</div><div><b data-t="myClass">Мой класс</b><small id="clsName"></small></div><span class="no">›</span></div><h3 data-t="language">Язык</h3><div class="chips" id="langChips"></div><h3 data-t="subs">Замены</h3><div id="subList"></div><h3 data-t="contacts">Контакты</h3><div id="contactList"></div></section>
+<section id="more"><h2 data-t="more">Ещё</h2><div class="row glass" id="changeCls" style="cursor:pointer"><div class="ico" style="background:#3b7bff1a">🎓</div><div><b data-t="myClass">Мой класс</b><small id="clsName"></small></div><span class="no">›</span></div><div class="row glass" id="admRow" style="display:none;cursor:pointer"><div class="ico" style="background:#3b7bff1a">🛠️</div><div><b>Админ-панель</b><small>расписание, замены, объявления</small></div><span class="no">›</span></div><h3 data-t="language">Язык</h3><div class="chips" id="langChips"></div><h3 data-t="subs">Замены</h3><div id="subList"></div><h3 data-t="contacts">Контакты</h3><div id="contactList"></div></section>
+<section id="admin"><h2>Админ-панель</h2>
+  <h3>Расписание</h3>
+  <div class="chips" id="admClass"></div><div class="chips" id="admDay"></div>
+  <div id="admSlots"></div>
+  <div class="row glass" style="padding:10px;gap:8px"><input class="in" id="newCls" placeholder="Новый класс, например 10A"><button class="chip" id="addCls">Добавить</button></div>
+  <h3>Замены (по строке, формат «11G: текст», без класса значит для всех)</h3>
+  <textarea class="in" id="admSubs"></textarea>
+  <h3>Объявления (по строке)</h3>
+  <textarea class="in" id="admNews"></textarea>
+  <button class="pbtn" id="admSave" style="width:100%;margin-top:16px">Сохранить</button>
+  <p class="sub" id="admMsg"></p><datalist id="subjList"></datalist>
+</section>
 </main>
 
 <div class="picker" id="picker"><div class="pbox"><div class="chips" id="pickLang"></div><h2 data-t="pickClass">Выбери свой класс</h2><p class="sub" data-t="pickHint">Выбрать нужно один раз. Потом класс можно сменить в разделе «Ещё».</p><div class="pgrid" id="pgrid"></div></div></div>
@@ -102,7 +117,7 @@ nav button i{font-style:normal}
 <script>
 /* ====== ТВОИ ДАННЫЕ: меняй здесь ====== */
 // null = в это время урока нет (окно). Формат урока: ["Предмет","Учитель"]
-const SCHEDULE = {
+let SCHEDULE = {
   "11G": {
     "Пн": [null, ["Biologiya","Kulmatova U"], ["Kimyo","Tashpulatova N"], ["Uzb. t","Yoriyeva M / Pirnazarova M"], ["Fizika","Axtamova K"]],
     "Вт": [["Kimyo","Tashpulatova N"], ["Jahon tar.","Xujamurodova S"], ["ChQBT","Sharipov J"], ["Astronomiya","Axtamova K"]],
@@ -173,8 +188,11 @@ const DAYS = ["Пн","Вт","Ср","Чт","Пт","Сб"];
 const DAYN = {ru:DAYS, uz:["Du","Se","Ch","Pa","Ju","Sh"]};
 const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
 const pad = n => ("0"+n).slice(-2);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let SUBS_REMOTE = null, NEWS = [], draft = null, aCls = null, aDay = "Пн";
 const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
 
+try { const c = JSON.parse(localStorage.getItem("sheetCache")); if (c && Object.keys(c).length) SCHEDULE = c; } catch(e){}
 let lang = null, cls = null;
 try { lang = localStorage.getItem("lang"); cls = localStorage.getItem("schoolClass"); } catch(e){}
 if (lang !== "ru" && lang !== "uz") lang = (u && u.language_code === "uz") ? "uz" : "ru";
@@ -238,7 +256,10 @@ function renderBells(){
   $("bellList").innerHTML = BELLS.map((b,i) => `<div class="row glass${mins>=toMin(b[0])&&mins<toMin(b[1])?" cur":""}"><div class="ico" style="background:#3b7bff1a">${i+1}</div><div><b>${b[0]} – ${b[1]}</b><small>${T("lessonN", i+1)}</small></div></div>`).join("");
 }
 function renderLists(){
-  $("subList").innerHTML = SUBS.map(s => `<div class="row glass"><div class="ico" style="background:#3b7bff1a">🔄</div><b>${s[lang]}</b></div>`).join("");
+  let subs = SUBS_REMOTE ? SUBS_REMOTE.filter(x => !x.cls || x.cls === cls).map(x => x.text) : [];
+  if (!subs.length) subs = [SUBS[0][lang]];
+  $("subList").innerHTML = subs.map(t => `<div class="row glass"><div class="ico" style="background:#3b7bff1a">🔄</div><b>${esc(t)}</b></div>`).join("");
+  $("news").innerHTML = NEWS.map(n => `<div class="row glass"><div class="ico" style="background:#ffd24a33">📢</div><b>${esc(n)}</b></div>`).join("");
   $("contactList").innerHTML = CONTACTS.map(c => `<div class="row glass"><div class="ico" style="background:#3b7bff1a">👩‍🏫</div><div><b>${c[lang]}</b><small>${c.info}</small></div></div>`).join("");
 }
 function applyStatic(){
@@ -265,6 +286,116 @@ function openPicker(){
 $("changeCls").onclick = openPicker;
 applyStatic(); renderAll(); setInterval(renderAll, 30000);
 if (!cls) openPicker();
+/* ===== Расписание из Google Таблицы ===== */
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTNgiCq4MBGwh1JdtHM_pt8ZVFtq4hEFVh3_qKPyGmcT7IMkNfQC_hjBYOvH6iSjx6NM9QL82DBIW7R/pub?gid=1070762167&single=true&output=csv";
+const DAYALIAS = {"пн":"Пн","вт":"Вт","ср":"Ср","чт":"Чт","пт":"Пт","сб":"Сб","du":"Пн","se":"Вт","ch":"Ср","pa":"Чт","ju":"Пт","sh":"Сб"};
+function parseCSV(t){
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < t.length; i++){
+    const ch = t[i];
+    if (q){ if (ch === '"'){ if (t[i+1] === '"'){ cell += '"'; i++; } else q = false; } else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ","){ row.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r"){ if (ch === "\r" && t[i+1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += ch;
+  }
+  if (cell || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+function sheetToSchedule(rows){
+  const data = {};
+  rows.forEach(r => {
+    const c = (r[0] || "").trim(), d = DAYALIAS[(r[1] || "").trim().toLowerCase()];
+    if (!c || !d) return;
+    const arr = r.slice(2, 2 + BELLS.length).map(x => (x || "").trim() ? [x.trim(), ""] : null);
+    while (arr.length && !arr[arr.length-1]) arr.pop();
+    (data[c] = data[c] || {})[d] = arr;
+  });
+  return data;
+}
+function applySchedule(data){
+  SCHEDULE = data;
+  if (!SCHEDULE[cls]) cls = null;
+  if (!cls && Object.keys(SCHEDULE).length === 1) cls = Object.keys(SCHEDULE)[0];
+  renderAll();
+  if (!cls || $("picker").classList.contains("on")) openPicker();
+}
+async function loadSheet(){
+  try{
+    const r = await fetch(SHEET_URL);
+    if (!r.ok) return;
+    const data = sheetToSchedule(parseCSV(await r.text()));
+    if (!Object.keys(data).length) return;
+    try{ localStorage.setItem("sheetCache", JSON.stringify(data)); }catch(e){}
+    applySchedule(data);
+  }catch(e){}
+}
+
+/* ===== Сервер (Cloudflare Worker) и админ-панель ===== */
+const API = "https://school-api.spacepulse007.workers.dev";
+const hasAPI = () => API.startsWith("https://");
+const authH = () => ({"Authorization": "tma " + (tg && tg.initData || ""), "Content-Type": "application/json"});
+async function loadRemote(){
+  if (hasAPI()){
+    try{
+      const r = await fetch(API + "/data");
+      const d = await r.json();
+      if (r.ok && d.schedule && Object.keys(d.schedule).length){
+        SUBS_REMOTE = d.subs || []; NEWS = d.news || [];
+        try{ localStorage.setItem("sheetCache", JSON.stringify(d.schedule)); }catch(e){}
+        applySchedule(d.schedule);
+      } else await loadSheet();
+    }catch(e){ await loadSheet(); }
+    checkAdmin();
+  } else loadSheet();
+}
+async function checkAdmin(){
+  if (!tg || !tg.initData) return;
+  try{
+    const j = await (await fetch(API + "/me", {headers: authH()})).json();
+    if (j.admin) $("admRow").style.display = "";
+  }catch(e){}
+}
+function admRender(){
+  const cl = Object.keys(draft);
+  if (!draft[aCls]) aCls = cl[0] || null;
+  chips($("admClass"), cl, aCls, v => { aCls = v; admRender(); });
+  chips($("admDay"), DAYS, aDay, v => { aDay = v; admRender(); }, v => DAYN.ru[DAYS.indexOf(v)]);
+  const arr = aCls ? (draft[aCls][aDay] || []) : [];
+  $("admSlots").innerHTML = aCls ? BELLS.map((b,i) => `<div class="row glass" style="padding:8px 12px"><b style="min-width:62px">${i+1} · ${b[0]}</b><input class="in" list="subjList" data-i="${i}" value="${esc(arr[i] ? arr[i][0] : "")}"></div>`).join("") : "";
+  $("admSlots").querySelectorAll("input").forEach(inp => inp.oninput = () => {
+    const a = (draft[aCls][aDay] = draft[aCls][aDay] || []);
+    while (a.length < BELLS.length) a.push(null);
+    a[+inp.dataset.i] = inp.value.trim() ? [inp.value.trim(), ""] : null;
+  });
+}
+$("admRow").onclick = () => {
+  draft = JSON.parse(JSON.stringify(SCHEDULE)); aCls = cls && draft[cls] ? cls : null;
+  $("subjList").innerHTML = Object.keys(ICONS).map(k => `<option value="${esc(k)}">`).join("");
+  $("admSubs").value = (SUBS_REMOTE || []).map(x => x.cls ? x.cls + ": " + x.text : x.text).join("\n");
+  $("admNews").value = NEWS.join("\n"); $("admMsg").textContent = "";
+  admRender(); tab("admin");
+};
+$("addCls").onclick = () => {
+  const n = $("newCls").value.trim();
+  if (n && !draft[n]){ draft[n] = {}; aCls = n; $("newCls").value = ""; admRender(); }
+};
+$("admSave").onclick = async () => {
+  const lines = id => $(id).value.split("\n").map(x => x.trim()).filter(Boolean);
+  const subs = lines("admSubs").map(l => { const m = l.match(/^(\S+?):\s*(.+)$/); return m && draft[m[1]] ? {cls: m[1], text: m[2]} : {cls: "", text: l}; });
+  const news = lines("admNews");
+  Object.values(draft).forEach(days => Object.keys(days).forEach(d => { const a = days[d]; while (a.length && !a[a.length-1]) a.pop(); }));
+  $("admMsg").textContent = "Сохраняю…";
+  try{
+    const r = await fetch(API + "/save", {method: "POST", headers: authH(), body: JSON.stringify({schedule: draft, subs, news})});
+    if (!r.ok) throw 0;
+    SUBS_REMOTE = subs; NEWS = news;
+    try{ localStorage.setItem("sheetCache", JSON.stringify(draft)); }catch(e){}
+    applySchedule(JSON.parse(JSON.stringify(draft)));
+    $("admMsg").textContent = "Сохранено ✅";
+  }catch(e){ $("admMsg").textContent = "Ошибка сохранения. Проверь, что ты в списке админов."; }
+};
+loadRemote();
 </script>
 </body>
 </html>
