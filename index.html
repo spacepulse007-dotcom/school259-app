@@ -137,6 +137,31 @@ textarea.in{min-height:92px;resize:vertical}
 .row.win{opacity:.55;border:1px dashed rgba(27,63,214,.25);background:transparent;box-shadow:none}
 .row.win .ico{background:rgba(27,63,214,.08);font-weight:800;color:var(--mu);font-size:18px}
 nav button{transition:background .2s,color .2s,transform .15s}nav button:active{transform:scale(.92)}nav button.on{box-shadow:0 6px 16px rgba(22,54,201,.35)}
+html[data-theme=dark]{--bg:#0b1236;--card:#162052;--stroke:rgba(255,255,255,.09);--tx:#eef2ff;--mu:#9aa8d6;color-scheme:dark}
+html[data-theme=dark] body,html[data-theme=dark] .picker{background:radial-gradient(520px 340px at 100% 0,rgba(255,210,74,.12),transparent 70%),radial-gradient(560px 420px at 0 100%,rgba(255,106,138,.14),transparent 70%),var(--bg)}
+html[data-theme=dark] .chip,html[data-theme=dark] .pbtn,html[data-theme=dark] .in,html[data-theme=dark] .daybadge{background:var(--card);color:var(--tx)}
+html[data-theme=dark] .chip.on,html[data-theme=dark] .pbtn.on,html[data-theme=dark] .pbtn:active{background:#1636c9;color:#ffd24a}
+html[data-theme=dark] nav div{background:rgba(22,32,82,.92)}
+html[data-theme=dark] nav button.on{color:#ffd24a;background:#1636c9}
+html[data-theme=dark] .row .no{color:#4a5a9a}
+html[data-theme=dark] .evd{color:#ffd24a}
+html[data-theme=dark] .row.win .ico{background:rgba(255,255,255,.06)}
+.ahead{margin-bottom:10px}
+.acard{padding:14px;border-radius:22px;margin-bottom:12px}
+.acard label{display:block;font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;margin:2px 0 8px}
+.acard .chips{margin-bottom:12px}.acard .chips:last-child{margin-bottom:0}
+.arow{display:flex;gap:8px}
+.chip.add{background:#1636c9;color:#ffd24a;border-color:#1636c9;font-size:18px;padding:9px 20px}
+.slot{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;margin-bottom:8px}
+.slot .in{flex:1;min-width:0}
+.sn{flex:none;width:48px;height:48px;border-radius:14px;background:linear-gradient(150deg,#1636c9,#3b7bff);color:#ffd24a;display:grid;place-content:center;text-align:center;font-weight:800;font-size:17px;line-height:1}
+.sn small{font-size:9.5px;font-weight:600;color:#c9d8ff;margin-top:3px}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:none;justify-content:center;padding:26px 16px calc(env(safe-area-inset-bottom,0px) + 12px);background:linear-gradient(transparent,var(--bg) 45%);pointer-events:none}
+.save{pointer-events:auto;width:100%;max-width:488px;height:54px;border:0;border-radius:20px;background:linear-gradient(135deg,#1636c9,#3b7bff);color:#ffd24a;font:inherit;font-size:17px;font-weight:800;box-shadow:0 12px 28px rgba(27,63,214,.38);cursor:pointer;transition:transform .15s,opacity .2s}
+.save:active{transform:scale(.97)}.save:disabled{opacity:.6}
+.toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:60;max-width:calc(100% - 32px);padding:10px 18px;border-radius:999px;background:#0f1c4d;color:#fff;font-weight:700;font-size:14px;text-align:center;box-shadow:0 10px 28px rgba(15,28,77,.35);animation:in .25s ease}
+.toast:empty{display:none}
+html[data-theme=dark] .toast{background:#ffd24a;color:#0b1236}
 </style>
 </head>
 <body>
@@ -158,19 +183,22 @@ nav button{transition:background .2s,color .2s,transform .15s}nav button:active{
 <section id="schedule"><h2 data-t="schedule">Расписание</h2><div class="chips" id="dayChips"></div><div id="lessons"></div></section>
 <section id="bells"><h2 data-t="bells">Звонки</h2><div id="bellList"></div></section>
 <section id="more"><h2 data-t="more">Ещё</h2><div class="row glass" id="changeCls" style="cursor:pointer"><div class="ico" style="background:#3b7bff1a">🎓</div><div><b data-t="myClass">Мой класс</b><small id="clsName"></small></div><span class="no">›</span></div><div class="row glass" id="admRow" style="display:none;cursor:pointer"><div class="ico" style="background:#3b7bff1a">🛠️</div><div><b>Админ-панель</b><small>расписание, замены, объявления</small></div><span class="no">›</span></div><h3 data-t="language">Язык</h3><div class="chips" id="langChips"></div><h3 data-t="subs">Замены</h3><div id="subList"></div><h3 data-t="contacts">Контакты</h3><div id="contactList"></div></section>
-<section id="admin"><h2>Админ-панель</h2>
-  <h3>Расписание</h3>
-  <div class="chips" id="admClass"></div><div class="chips" id="admDay"></div>
+<section id="admin">
+  <div class="ahead"><button class="chip" id="admBack">‹ Назад</button></div>
+  <h2>Админ-панель</h2><p class="sub">Расписание уроков по классам</p>
+  <div class="acard glass"><label>Класс</label><div class="chips" id="admClass"></div><label>День</label><div class="chips" id="admDay"></div></div>
+  <h3>Уроки</h3>
   <div id="admSlots"></div>
-  <div class="row glass" style="padding:10px;gap:8px"><input class="in" id="newCls" placeholder="Новый класс, например 10A"><button class="chip" id="addCls">Добавить</button></div>
-  <button class="pbtn" id="admSave" style="width:100%;margin-top:16px">Сохранить</button>
-  <p class="sub" id="admMsg"></p><datalist id="subjList"></datalist>
+  <div class="acard glass"><label>Новый класс</label><div class="arow"><input class="in" id="newCls" placeholder="Например, 10A"><button class="chip add" id="addCls">＋</button></div></div>
+  <datalist id="subjList"></datalist>
 </section>
 </main>
+<div class="savebar" id="admBar"><button class="save" id="admSave">Сохранить</button></div>
+<p class="toast" id="admMsg"></p>
 
 <div class="picker" id="picker"><div class="pbox"><div class="chips" id="pickLang"></div><h2 data-t="pickClass">Выбери свой класс</h2><p class="sub" data-t="pickHint">Выбрать нужно один раз. Потом класс можно сменить в разделе «Ещё».</p><div class="pgrid" id="pgrid"></div></div></div>
 
-<div id="focus"><div class="aur"><i></i><i></i><i></i></div><div class="fc"><div class="fpill" id="fp"></div><div class="fring"><svg viewBox="0 0 220 220"><circle class="ft" cx="110" cy="110" r="100"/><circle class="fpr" id="fpr" cx="110" cy="110" r="100"/></svg><div class="fin"><span id="fe"></span><b id="fb"></b></div></div><h2 id="ft2"></h2><p id="fs"></p><div class="dots" id="fd"></div></div><div class="fx">✕</div></div>
+<div id="focus"><div class="aur"><i></i><i></i><i></i></div><div class="fc"><div class="fpill" id="fp"></div><div class="fring"><svg viewBox="0 0 220 220"><circle class="ft" cx="110" cy="110" r="100"/><circle class="fpr" id="fpr" cx="110" cy="110" r="100"/></svg><div class="fin"><b id="fb"></b></div></div><h2 id="ft2"></h2><p id="fs"></p><div class="dots" id="fd"></div></div><div class="fx">✕</div></div>
 <nav><div>
   <button data-tab="home" class="on"><span>🏠</span><i data-t="navHome">Главная</i></button>
   <button data-tab="schedule"><span>📚</span><i data-t="navLessons">Уроки</i></button>
@@ -268,7 +296,14 @@ const MON = {ru:["янв","фев","мар","апр","май","июн","июл",
 const ICONS = {"Kimyo":["🧪","#2ecc9a"],"Biologiya":["🌿","#34c759"],"Fizika":["⚛️","#5a8bff"],"Informatika":["💻","#7c5cff"],"Algebra":["📐","#7c5cff"],"Geometriya":["📏","#5a8bff"],"Ingliz tili":["🇬🇧","#4aa8ff"],"Liter":["📖","#ff9f5a"],"Rus tili":["✏️","#ff6b8b"],"Uzb. t":["✏️","#ff6b8b"],"O'zb. tar.":["🏛️","#c9a24b"],"Jahon tar.":["🌍","#27b8ff"],"Jism. tarb.":["⚽","#3ddc97"],"ChQBT":["🎖️","#8a8f4a"],"Astronomiya":["🔭","#7c5cff"],"Tarbiya":["🤝","#ff9f5a"],"Huquq":["⚖️","#c9a24b"],"Tadbirkorlik":["💼","#ffb020"]};
 const ic = n => ICONS[n] || ["📘","#3b7bff"];
 const tg = window.Telegram && Telegram.WebApp;
-if (tg){ tg.ready(); tg.expand(); try{ tg.setHeaderColor("#eaf1ff"); tg.setBackgroundColor("#eaf1ff"); }catch(e){} }
+function applyTheme(){
+  const d = (tg && tg.colorScheme ? tg.colorScheme : (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light")) === "dark";
+  document.documentElement.dataset.theme = d ? "dark" : "light";
+  const c = d ? "#0b1236" : "#eaf1ff";
+  try{ tg.setHeaderColor(c); tg.setBackgroundColor(c); }catch(e){}
+}
+if (tg){ tg.ready(); tg.expand(); try{ tg.onEvent("themeChanged", applyTheme); }catch(e){} }
+applyTheme();
 const $ = id => document.getElementById(id);
 const NATIVE = !!(tg && tg.initData);
 if (NATIVE){ try{
@@ -316,8 +351,9 @@ function tab(id){
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === id));
   window.scrollTo(0,0); try{ tg.HapticFeedback.selectionChanged(); }catch(e){}
   const adm = id === "admin" && NATIVE;
-  document.querySelector("nav").style.display = adm ? "none" : "";
-  $("admSave").style.display = NATIVE ? "none" : "";
+  document.querySelector("nav").style.display = id === "admin" ? "none" : "";
+  $("admBar").style.display = (id === "admin" && !NATIVE) ? "flex" : "none";
+  $("admBack").style.display = NATIVE ? "none" : "";
   if (NATIVE) try{ if (adm){ tg.BackButton.show(); tg.MainButton.show(); } else { tg.BackButton.hide(); tg.MainButton.hide(); } }catch(e){}
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.tab));
@@ -375,12 +411,12 @@ function tickEvents(){
   });
   if ([...els].some(el => +el.dataset.ts <= now)) renderEvents();
 }
-let HS = null, FOCUS = false;
+let HS = null, FOCUS = false, STRIPDONE = false;
 function paintFocus(){
   if (!HS) return;
   const f = $("focus");
   f.dataset.m = HS.mode; f.classList.toggle("warn", HS.warn);
-  $("fp").textContent = HS.pill; $("fe").textContent = HS.emo; $("fb").textContent = HS.big; $("fb").className = HS.big.length > 5 ? "lg" : "";
+  $("fp").textContent = HS.pill; $("fb").textContent = HS.big; $("fb").className = HS.big.length > 5 ? "lg" : "";
   $("ft2").textContent = HS.title; $("fs").textContent = HS.sub; $("fd").innerHTML = HS.dots;
   $("fpr").style.strokeDashoffset = 628*(1-HS.p);
 }
@@ -425,7 +461,7 @@ function renderHome(fast){
   const PILL = {live: T("nowGoing"), brk: T("brk"), pre: T("pre"), next: T("nextLesson")}[mode];
   $("hero").classList.toggle("warn", mode === "live" && left <= 300);
   const key = [mode, title, sub, dots, emo, lang].join("|");
-  if ($("hero").dataset.k !== key){ $("hero").dataset.k = key; $("hero").innerHTML = `<div class="ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle class="t" cx="56" cy="56" r="50"/><circle class="p" cx="56" cy="56" r="50" id="hp"/></svg><div><span class="re">${emo}</span><b id="hb"></b></div></div><div class="info"><div class="pill ${mode}">${PILL}</div><b>${title}</b><span>${sub}</span><div class="dots">${dots}</div></div>`; }
+  if ($("hero").dataset.k !== key){ $("hero").dataset.k = key; $("hero").innerHTML = `<div class="ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle class="t" cx="56" cy="56" r="50"/><circle class="p" cx="56" cy="56" r="50" id="hp"/></svg><div><b id="hb"></b></div></div><div class="info"><div class="pill ${mode}">${PILL}</div><b>${title}</b><span>${sub}</span><div class="dots">${dots}</div></div>`; }
   $("hb").textContent = big; $("hb").className = big.length > 5 ? "lg" : ""; $("hp").style.strokeDashoffset = 314*(1-(pct||ring));
   $("hero").dataset.m = mode;
   { const h = d.getHours(); $("hero").dataset.tod = (h < 5 || h >= 22) ? "night" : h >= 18 ? "eve" : "day"; }
@@ -438,6 +474,7 @@ function renderHome(fast){
     const st = toMin(BELLS[i][0])*60;
     return `<div class="mini glass${cur?" cur":""}" data-s="${st}" data-e="${toMin(BELLS[i][1])*60}" data-t="${BELLS[i][0]}"><div class="e">${e}</div><b>${subj(l[0])}</b><small>${BELLS[i][0]}</small></div>`;
   }).join("") : `<p class="empty">${T("noLessons")}</p>`;
+  if (!STRIPDONE){ const sr = $("strip"), c = sr.querySelector(".mini.cur"); if (c){ STRIPDONE = true; sr.scrollLeft = c.getBoundingClientRect().left - sr.getBoundingClientRect().left + sr.scrollLeft - 4; } }
 }
 function renderBells(){
   const {mins} = nowInfo();
@@ -550,7 +587,7 @@ function admRender(){
   chips($("admClass"), cl, aCls, v => { aCls = v; admRender(); });
   chips($("admDay"), DAYS, aDay, v => { aDay = v; admRender(); }, v => DAYN.ru[DAYS.indexOf(v)]);
   const arr = aCls ? (draft[aCls][aDay] || []) : [];
-  $("admSlots").innerHTML = aCls ? BELLS.map((b,i) => `<div class="row glass" style="padding:8px 12px"><b style="min-width:62px">${i+1} · ${b[0]}</b><input class="in" list="subjList" data-i="${i}" value="${esc(arr[i] ? arr[i][0] : "")}"></div>`).join("") : "";
+  $("admSlots").innerHTML = aCls ? BELLS.map((b,i) => `<div class="slot glass"><div class="sn">${i+1}<small>${b[0]}</small></div><input class="in" list="subjList" data-i="${i}" placeholder="Окно" value="${esc(arr[i] ? arr[i][0] : "")}"></div>`).join("") : "";
   $("admSlots").querySelectorAll("input").forEach(inp => inp.oninput = () => {
     const a = (draft[aCls][aDay] = draft[aCls][aDay] || []);
     while (a.length < BELLS.length) a.push(null);
@@ -567,18 +604,21 @@ $("addCls").onclick = () => {
   const n = $("newCls").value.trim();
   if (n && !draft[n]){ draft[n] = {}; aCls = n; $("newCls").value = ""; admRender(); }
 };
+let TT; function admToast(t, ms){ const m = $("admMsg"); m.textContent = t; clearTimeout(TT); TT = setTimeout(() => m.textContent = "", ms || 2500); }
+$("admBack").onclick = () => tab("more");
 $("admSave").onclick = async () => {
   const subs = SUBS_REMOTE || [], news = NEWS;
   Object.values(draft).forEach(days => Object.keys(days).forEach(d => { const a = days[d]; while (a.length && !a[a.length-1]) a.pop(); }));
-  $("admMsg").textContent = "Сохраняю…";
+  $("admMsg").textContent = "Сохраняю…"; $("admSave").disabled = true;
   try{
     const r = await fetch(API + "/save", {method: "POST", headers: authH(), body: JSON.stringify({schedule: draft, subs, news})});
     if (!r.ok) throw 0;
     SUBS_REMOTE = subs; NEWS = news;
     try{ localStorage.setItem("sheetCache", JSON.stringify(draft)); }catch(e){}
     applySchedule(JSON.parse(JSON.stringify(draft)));
-    $("admMsg").textContent = "Сохранено ✅"; try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){}
-  }catch(e){ $("admMsg").textContent = "Ошибка сохранения. Проверь, что ты в списке админов."; try{ tg.HapticFeedback.notificationOccurred("error"); }catch(e){} }
+    admToast("Сохранено ✅"); try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){}
+  }catch(e){ admToast("Ошибка сохранения. Проверь, что ты в списке админов.", 4000); try{ tg.HapticFeedback.notificationOccurred("error"); }catch(e){} }
+  $("admSave").disabled = false;
 };
 $("hero").onclick = () => { openFocus(); if ($("hero").dataset.m === "next") confetti(); };
 $("focus").onclick = closeFocus;
