@@ -27,7 +27,7 @@ h3{font-size:15px;font-weight:700;color:var(--mu);margin:24px 0 10px}
 .ring .t{stroke:rgba(255,255,255,.2)}
 .ring .p{stroke:url(#g);stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1s}
 .ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring b{font-size:28px;line-height:1}.ring small{color:#c9d8ff;font-size:11px;max-width:86px;line-height:1.15;overflow-wrap:anywhere}
+.ring b{font-size:28px;line-height:1;font-variant-numeric:tabular-nums}.ring b.lg{font-size:19px}.ring small{color:#c9d8ff;font-size:11px;max-width:86px;line-height:1.15;overflow-wrap:anywhere}
 .hero .info small{color:#c9d8ff;font-size:13px}
 .hero .info{min-width:0}
 .hero .info b{display:block;font-size:clamp(18px,5.6vw,23px);margin:4px 0;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
@@ -35,7 +35,7 @@ h3{font-size:15px;font-weight:700;color:var(--mu);margin:24px 0 10px}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .mini{flex:none;min-width:112px;max-width:170px;width:auto;padding:12px 14px 12px 12px;border-radius:18px}
-.mini .e{font-size:24px}.mini b{display:block;font-size:14px;margin-top:6px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.mini small{color:var(--mu);font-size:12px}
+.mini .e{font-size:24px}.mini b{display:block;font-size:14px;margin-top:6px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.mini small{color:var(--mu);font-size:12px;font-variant-numeric:tabular-nums}
 .mini.cur,.row.cur{border-color:#3b7bff;box-shadow:0 0 0 2px #3b7bff,0 12px 30px rgba(59,123,255,.25)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{padding:16px;border-radius:20px;color:var(--tx);font:inherit;text-align:left;cursor:pointer;display:block;width:100%}
@@ -71,6 +71,40 @@ button:focus-visible{outline:2px solid #3b7bff;outline-offset:2px}
 nav button i{font-style:normal}
 .in{width:100%;padding:11px 13px;border-radius:14px;border:1px solid var(--stroke);background:#fff;font:inherit;color:var(--tx)}
 textarea.in{min-height:92px;resize:vertical}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:240px;height:240px;right:-80px;top:-100px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,74,.38),transparent 65%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.ring{filter:drop-shadow(0 0 12px rgba(255,210,74,.35))}
+.ring .p{transition:stroke-dashoffset 1s linear}
+.ring .re{display:block;font-size:20px;line-height:1;margin-bottom:5px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px;font-weight:700;color:#fff;--pc:#ffd24a}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc)}
+.pill.live{--pc:#4dff9d}
+.pill.live::before,.hero.warn .pill::before{animation:pulse 1.3s ease-out infinite}
+@keyframes pulse{from{box-shadow:0 0 0 0 var(--pc)}to{box-shadow:0 0 0 8px transparent}}
+.hero.warn .pill{--pc:#ff8a5a}
+.hero.warn .ring .p{stroke:#ff8a5a}
+.hero.warn .ring{animation:beat 1s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.045)}}
+.dots{display:flex;gap:5px;margin-top:12px}
+.dots:empty{display:none}
+.dots i{flex:1;max-width:30px;height:5px;border-radius:3px;background:rgba(255,255,255,.22)}
+.dots i.d{background:#ffd24a}
+.dots i.c{background:#fff;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.mini.past{opacity:.5}
+.evf{padding:18px;border-radius:24px;color:#fff;background:radial-gradient(220px 160px at 100% 0,rgba(255,255,255,.28),transparent 70%),linear-gradient(150deg,#ff6a3d,#ffb53b);box-shadow:0 18px 38px rgba(255,106,61,.32);margin-bottom:12px}
+.evt{display:flex;align-items:center;gap:12px}.evi{font-size:30px}.evt b{display:block;font-size:17px}.evt small{opacity:.85}
+.evc{display:flex;align-items:center;gap:6px;margin-top:14px}
+.evc>div{flex:1;text-align:center;padding:10px 0;border-radius:14px;background:rgba(255,255,255,.2)}
+.evc b{display:block;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}.evc small{font-size:11px;opacity:.85}
+.evc i{font-style:normal;font-weight:800;opacity:.7}
+.evbar{height:6px;border-radius:3px;background:rgba(255,255,255,.28);margin-top:14px;overflow:hidden}
+.evbar span{display:block;height:100%;width:0;border-radius:3px;background:#fff;transition:width 1s linear}
+.evd{margin-left:auto;font-weight:800;color:#1636c9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.win{opacity:.55;border:1px dashed rgba(27,63,214,.25);background:transparent;box-shadow:none}
+.row.win .ico{background:rgba(27,63,214,.08);font-weight:800;color:var(--mu);font-size:18px}
+nav button{transition:background .2s,color .2s,transform .15s}nav button:active{transform:scale(.92)}nav button.on{box-shadow:0 6px 16px rgba(22,54,201,.35)}
 </style>
 </head>
 <body>
@@ -81,6 +115,8 @@ textarea.in{min-height:92px;resize:vertical}
   <div id="news" style="margin-top:14px"></div>
   <h3 data-t="today">Сегодня</h3>
   <div class="strip" id="strip"></div>
+  <h3 id="evH" data-t="events">События</h3>
+  <div id="events"></div>
   <h3 data-t="quick">Быстрый доступ</h3>
   <div class="grid">
     <button class="tile glass" data-go="subs"><span class="e">🔄</span><b data-t="subs">Замены</b><small data-t="subsSub">что изменилось</small></button>
@@ -175,6 +211,12 @@ let SCHEDULE = {
 const BELLS = [["08:00","08:45"],["08:50","09:35"],["09:40","10:25"],["10:40","11:25"],["11:30","12:15"],["12:20","13:05"],["13:10","13:55"]];
 // Замены: добавляй строки в таком же виде
 const SUBS = [{ru:"Сегодня замен нет", uz:"Bugun almashtirishlar yo'q"}];
+// События для таймера. date — по времени Ташкента (+05:00). Прошедшие скрываются сами. Добавляй свои (контрольные, каникулы, конец четверти)
+const EVENTS = [
+  {ru:"Новый год", uz:"Yangi yil", e:"🎄", date:"2027-01-01T00:00:00+05:00"},
+  {ru:"День защитников Отечества", uz:"Vatan himoyachilari kuni", e:"🎖️", date:"2027-01-14T00:00:00+05:00"},
+  {ru:"Навруз", uz:"Navro'z", e:"🌷", date:"2027-03-21T00:00:00+05:00"}
+];
 const CONTACTS = [
   {ru:"Секретарь школы", uz:"Maktab kotibi", info:"+998 00 000 00 00"},
   {ru:"Завуч", uz:"Direktor o'rinbosari", info:"+998 00 000 00 01"}
@@ -182,11 +224,11 @@ const CONTACTS = [
 /* ====================================== */
 
 const I18N = {
-  ru:{today:"Сегодня",quick:"Быстрый доступ",subs:"Замены",subsSub:"что изменилось",contacts:"Контакты",contactsSub:"учителя и школа",schedule:"Расписание",bells:"Звонки",more:"Ещё",myClass:"Мой класс",pickClass:"Выбери свой класс",pickHint:"Выбрать нужно один раз. Потом класс можно сменить в разделе «Ещё».",navHome:"Главная",navLessons:"Уроки",navBells:"Звонки",navMore:"Ещё",language:"Язык",
-    hello:"Привет",lessonsFrom:a=>`уроки с ${a}`,noLessons:"Сегодня уроков нет",weekend:"Сегодня выходной",rest:"Отдыхай!",ended:"Уроки закончились",goodRest:"Хорошего отдыха!",untilStart:"до начала",minsLeft:"мин осталось",nowGoing:"Сейчас идёт",nextLesson:"Следующий урок",
+  ru:{events:"События",uD:"дн",uH:"час",uM:"мин",uS:"сек",dShort:"дн.",win:"Окно",today:"Сегодня",quick:"Быстрый доступ",subs:"Замены",subsSub:"что изменилось",contacts:"Контакты",contactsSub:"учителя и школа",schedule:"Расписание",bells:"Звонки",more:"Ещё",myClass:"Мой класс",pickClass:"Выбери свой класс",pickHint:"Выбрать нужно один раз. Потом класс можно сменить в разделе «Ещё».",navHome:"Главная",navLessons:"Уроки",navBells:"Звонки",navMore:"Ещё",language:"Язык",
+    hello:"Привет",lessonsFrom:a=>`уроки с ${a}`,noLessons:"Сегодня уроков нет",weekend:"Сегодня выходной",rest:"Отдыхай!",ended:"Уроки закончились",goodRest:"Хорошего отдыха!",untilStart:"до урока",untilEnd:"до звонка",brk:"Перемена",pre:"Скоро урок",minsLeft:"мин осталось",nowGoing:"Сейчас идёт",nextLesson:"Следующий урок",
     lessonAt:(n,t)=>`${n}-й урок, в ${t}`,lessonUntil:(n,t)=>`${n}-й урок, до ${t}`,lessonN:n=>`${n}-й урок`,then:"Дальше: ",noDay:"В этот день уроков нет 🎉",tomorrow:"завтра",firstLesson:d=>`Первый урок, ${d}`,tapChange:", нажми, чтобы сменить",notChosen:"не выбран"},
-  uz:{today:"Bugun",quick:"Tezkor kirish",subs:"Almashtirishlar",subsSub:"nima o'zgardi",contacts:"Kontaktlar",contactsSub:"o'qituvchilar va maktab",schedule:"Dars jadvali",bells:"Qo'ng'iroqlar",more:"Yana",myClass:"Mening sinfim",pickClass:"Sinfingni tanla",pickHint:"Bir marta tanlash kifoya. Keyin «Yana» bo'limida o'zgartirish mumkin.",navHome:"Asosiy",navLessons:"Darslar",navBells:"Qo'ng'iroq",navMore:"Yana",language:"Til",
-    hello:"Salom",lessonsFrom:a=>`darslar ${a} da boshlanadi`,noLessons:"Bugun dars yo'q",weekend:"Bugun dam olish kuni",rest:"Dam oling!",ended:"Darslar tugadi",goodRest:"Yaxshi dam oling!",untilStart:"boshlanguncha",minsLeft:"daqiqa qoldi",nowGoing:"Hozir davom etmoqda",nextLesson:"Keyingi dars",
+  uz:{events:"Voqealar",uD:"kun",uH:"soat",uM:"daq",uS:"son",dShort:"kun",win:"Oyna",today:"Bugun",quick:"Tezkor kirish",subs:"Almashtirishlar",subsSub:"nima o'zgardi",contacts:"Kontaktlar",contactsSub:"o'qituvchilar va maktab",schedule:"Dars jadvali",bells:"Qo'ng'iroqlar",more:"Yana",myClass:"Mening sinfim",pickClass:"Sinfingni tanla",pickHint:"Bir marta tanlash kifoya. Keyin «Yana» bo'limida o'zgartirish mumkin.",navHome:"Asosiy",navLessons:"Darslar",navBells:"Qo'ng'iroq",navMore:"Yana",language:"Til",
+    hello:"Salom",lessonsFrom:a=>`darslar ${a} da boshlanadi`,noLessons:"Bugun dars yo'q",weekend:"Bugun dam olish kuni",rest:"Dam oling!",ended:"Darslar tugadi",goodRest:"Yaxshi dam oling!",untilStart:"darsgacha",untilEnd:"qo'ng'iroqqacha",brk:"Tanaffus",pre:"Tez orada dars",minsLeft:"daqiqa qoldi",nowGoing:"Hozir davom etmoqda",nextLesson:"Keyingi dars",
     lessonAt:(n,t)=>`${n}-dars, ${t} da`,lessonUntil:(n,t)=>`${n}-dars, ${t} gacha`,lessonN:n=>`${n}-dars`,then:"Keyingisi: ",noDay:"Bu kunda dars yo'q 🎉",tomorrow:"ertaga",firstLesson:d=>`Birinchi dars, ${d}`,tapChange:", almashtirish uchun bosing",notChosen:"tanlanmagan"}
 };
 const SUBJ_RU = {"Kimyo":"Химия","Biologiya":"Биология","Fizika":"Физика","Informatika":"Информатика","Algebra":"Алгебра","Geometriya":"Геометрия","Ingliz tili":"Английский","Liter":"Литература","Rus tili":"Русский язык","Uzb. t":"Узбекский язык","O'zb. tar.":"История Узбекистана","Jahon tar.":"Всемирная история","Jism. tarb.":"Физкультура","ChQBT":"НВП","Astronomiya":"Астрономия","Tarbiya":"Воспитание","Huquq":"Право","Tadbirkorlik":"Бизнес"};
@@ -220,7 +262,7 @@ const subj = n => lang === "ru" ? (SUBJ_RU[n] || n) : n;
 function tab(id){
   document.querySelectorAll("main > section").forEach(s => s.classList.toggle("on", s.id === id));
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === id));
-  window.scrollTo(0,0);
+  window.scrollTo(0,0); try{ tg.HapticFeedback.selectionChanged(); }catch(e){}
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.tab));
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => tab("more"));
@@ -237,31 +279,83 @@ function renderSchedule(){
   chips($("dayChips"), DAYS, day, v => { day = v; renderSchedule(); }, v => DAYN[lang][DAYS.indexOf(v)]);
   const {mins, dn} = nowInfo(), list = cls ? (SCHEDULE[cls][day] || []) : [];
   $("lessons").innerHTML = list.some(Boolean) ? list.map((l,i) => {
-    if (!l) return "";
+    if (!l) return `<div class="row win"><div class="ico">${i+1}</div><div><b>${T("win")}</b><small>${BELLS[i][0]} – ${BELLS[i][1]}</small></div></div>`;
     const [a,b] = BELLS[i], [e,c] = ic(l[0]);
     const cur = dn === day && mins >= toMin(a) && mins < toMin(b);
-    return `<div class="row glass${cur?" cur":""}"><div class="ico" style="background:${c}26">${e}</div><div><b>${subj(l[0])}</b><small>${a} – ${b}</small></div><span class="no">${i+1}</span></div>`;
+    return `<div class="row glass${cur?" cur":""}" style="border-left:4px solid ${c}"><div class="ico" style="background:${c}26">${e}</div><div><b>${subj(l[0])}</b><small>${a} – ${b}</small></div><span class="no">${i+1}</span></div>`;
   }).join("") : `<p class="empty">${T("noDay")}</p>`;
 }
-function renderHome(){
+const fmt = s => { const h = Math.floor(s/3600), m = Math.floor(s%3600/60); return (h ? h+":"+pad(m) : pad(m)) + ":" + pad(s%60); };
+function nextStart(){
+  const now = new Date();
+  for (let k = 1; k <= 7; k++){
+    const t = new Date(now.getFullYear(), now.getMonth(), now.getDate()+k), i = t.getDay()-1;
+    const l = i >= 0 ? (SCHEDULE[cls][DAYS[i]] || []) : [], j = l.findIndex(Boolean);
+    if (j < 0) continue;
+    const [h,m] = BELLS[j][0].split(":").map(Number);
+    t.setHours(h, m, 0, 0);
+    return {sec: Math.round((t - now)/1000), name: l[j][0], when: k === 1 ? T("tomorrow") : DAYN[lang][i]};
+  }
+}
+const hms = s => pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);
+function renderEvents(){
+  const now = Date.now(), list = EVENTS.map(x => ({...x, ts: +new Date(x.date)})).filter(x => x.ts > now).sort((a,b) => a.ts - b.ts);
+  $("evH").style.display = list.length ? "" : "none";
+  const dt = x => { const z = new Date(x.ts); return z.getDate()+" "+MON[lang][z.getMonth()]; };
+  const [f, ...rest] = list;
+  $("events").innerHTML = !f ? "" : `<div class="evf" data-ts="${f.ts}"><div class="evt"><span class="evi">${f.e}</span><div><b>${f[lang]}</b><small>${dt(f)}</small></div></div><div class="evc"><div><b data-u="d"></b><small>${T("uD")}</small></div><i>:</i><div><b data-u="h"></b><small>${T("uH")}</small></div><i>:</i><div><b data-u="m"></b><small>${T("uM")}</small></div><i>:</i><div><b data-u="s"></b><small>${T("uS")}</small></div></div><div class="evbar"><span data-u="bar"></span></div></div>` + rest.map(x => `<div class="row glass"><div class="ico" style="background:#ff9f5a26">${x.e}</div><div><b>${x[lang]}</b><small>${dt(x)}</small></div><span class="evd" data-ts="${x.ts}"></span></div>`).join("");
+  tickEvents();
+}
+function tickEvents(){
+  const now = Date.now(), els = document.querySelectorAll("#events [data-ts]");
+  els.forEach(el => {
+    const left = Math.floor((+el.dataset.ts - now)/1000);
+    if (left <= 0) return;
+    if (el.classList.contains("evf")){
+      const q = u => el.querySelector(`[data-u=${u}]`);
+      q("d").textContent = Math.floor(left/86400); q("h").textContent = pad(Math.floor(left%86400/3600)); q("m").textContent = pad(Math.floor(left%3600/60)); q("s").textContent = pad(left%60);
+      q("bar").style.width = (100*(1-Math.min(left/86400,60)/60)).toFixed(2)+"%";
+    } else el.textContent = left >= 86400 ? Math.floor(left/86400)+" "+T("dShort") : hms(left);
+  });
+  if ([...els].some(el => +el.dataset.ts <= now)) renderEvents();
+}
+function tick(){
+  if (document.hidden) return;
+  renderHome(true); tickEvents();
+  const n = new Date(), secs = n.getHours()*3600+n.getMinutes()*60+n.getSeconds();
+  document.querySelectorAll(".mini[data-s]").forEach(m => {
+    const s = +m.dataset.s, e = +m.dataset.e;
+    m.classList.toggle("cur", secs >= s && secs < e); m.classList.toggle("past", secs >= e);
+    
+  });
+}
+function renderHome(fast){
   const {d, mins, dn, list} = nowInfo();
+  const secs = d.getHours()*3600+d.getMinutes()*60+d.getSeconds();
   $("hello").textContent = T("hello") + (u && u.first_name ? ", " + u.first_name : "") + "!";
   $("date").textContent = WD[lang][d.getDay()] + (cls ? " · " + cls : "") + ", " + T("lessonsFrom", BELLS[0][0]);
   $("dnum").textContent = d.getDate();
   $("dmon").textContent = MON[lang][d.getMonth()];
-  let big = "–", unit = "", title = T("ended"), sub = T("goodRest"), pct = 0;
+  let big = "–", unit = "", title = T("ended"), sub = T("goodRest"), pct = 0, ring = 0, found = false, mode = "next", left = 9999, emo = "🎓";
   if (!list.some(Boolean)){ title = dn ? T("noLessons") : T("weekend"); sub = T("rest"); }
   for (let i = 0; i < list.length; i++){
     if (!list[i]) continue;
     const s = toMin(BELLS[i][0]), e = toMin(BELLS[i][1]), name = subj(list[i][0]);
-    if (mins < s){ big = pad(Math.floor((s-mins)/60))+":"+pad((s-mins)%60); unit = T("untilStart"); title = name; sub = T("lessonAt", i+1, BELLS[i][0]); break; }
-    if (mins < e){ const nx = list.slice(i+1).find(Boolean); big = e-mins; unit = T("minsLeft"); pct = (mins-s)/(e-s); title = name; sub = T("lessonUntil", i+1, BELLS[i][1]) + (nx ? ". " + T("then") + subj(nx[0]) : ""); break; }
+    if (secs < s*60){ found = true; mode = i === list.findIndex(Boolean) ? "pre" : "brk"; emo = ic(list[i][0])[0]; big = fmt(s*60-secs); unit = T("untilStart"); ring = Math.max(0, 1-(s*60-secs)/600); title = name; sub = T("lessonAt", i+1, BELLS[i][0]); break; }
+    if (secs < e*60){ found = true; mode = "live"; left = e*60-secs; emo = ic(list[i][0])[0]; const nx = list.slice(i+1).find(Boolean); big = fmt(e*60-secs); unit = T("untilEnd"); pct = (secs-s*60)/((e-s)*60); title = name; sub = T("lessonUntil", i+1, BELLS[i][1]) + (nx ? ". " + T("then") + subj(nx[0]) : ""); break; }
   }
-  $("hero").innerHTML = `<div class="ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle class="t" cx="56" cy="56" r="50"/><circle class="p" cx="56" cy="56" r="50" style="stroke-dashoffset:${314*(1-pct)}"/></svg><div><b>${big}</b><small>${unit}</small></div></div><div class="info"><small>${pct ? T("nowGoing") : T("nextLesson")}</small><b>${title}</b><span>${sub}</span></div>`;
-  $("strip").innerHTML = list.some(Boolean) ? list.map((l,i) => {
+  if (!found && cls){ const n = nextStart(); if (n){ big = fmt(n.sec); unit = T("untilStart"); title = subj(n.name); emo = ic(n.name)[0]; sub = T("firstLesson", n.when); } }
+  const dots = list.map((l,i) => l ? `<i class="${secs >= toMin(BELLS[i][1])*60 ? "d" : secs >= toMin(BELLS[i][0])*60 ? "c" : ""}"></i>` : "").join("");
+  const PILL = {live: T("nowGoing"), brk: T("brk"), pre: T("pre"), next: T("nextLesson")}[mode];
+  $("hero").classList.toggle("warn", mode === "live" && left <= 300);
+  const key = [mode, title, sub, dots, emo, lang].join("|");
+  if ($("hero").dataset.k !== key){ $("hero").dataset.k = key; $("hero").innerHTML = `<div class="ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle class="t" cx="56" cy="56" r="50"/><circle class="p" cx="56" cy="56" r="50" id="hp"/></svg><div><span class="re">${emo}</span><b id="hb"></b></div></div><div class="info"><div class="pill ${mode}">${PILL}</div><b>${title}</b><span>${sub}</span><div class="dots">${dots}</div></div>`; }
+  $("hb").textContent = big; $("hb").className = big.length > 5 ? "lg" : ""; $("hp").style.strokeDashoffset = 314*(1-(pct||ring));
+  if (!fast) $("strip").innerHTML = list.some(Boolean) ? list.map((l,i) => {
     if (!l) return "";
     const [e] = ic(l[0]), cur = mins >= toMin(BELLS[i][0]) && mins < toMin(BELLS[i][1]);
-    return `<div class="mini glass${cur?" cur":""}"><div class="e">${e}</div><b>${subj(l[0])}</b><small>${BELLS[i][0]}</small></div>`;
+    const st = toMin(BELLS[i][0])*60;
+    return `<div class="mini glass${cur?" cur":""}" data-s="${st}" data-e="${toMin(BELLS[i][1])*60}" data-t="${BELLS[i][0]}"><div class="e">${e}</div><b>${subj(l[0])}</b><small>${BELLS[i][0]}</small></div>`;
   }).join("") : `<p class="empty">${T("noLessons")}</p>`;
 }
 function renderBells(){
@@ -281,7 +375,7 @@ function applyStatic(){
   ["pickLang","langChips"].forEach(id => chips($(id), ["ru","uz"], lang, setLang, v => v === "ru" ? "Русский" : "O'zbekcha"));
 }
 function renderAll(){
-  renderSchedule(); renderHome(); renderBells(); renderLists();
+  renderSchedule(); renderHome(); renderBells(); renderLists(); renderEvents();
   $("clsName").textContent = cls ? cls + T("tapChange") : T("notChosen");
 }
 function setLang(l){
@@ -297,7 +391,7 @@ function openPicker(){
   });
 }
 $("changeCls").onclick = openPicker;
-applyStatic(); renderAll(); setInterval(renderAll, 30000);
+applyStatic(); renderAll(); setInterval(renderAll, 30000); setInterval(tick, 1000);
 if (!cls) openPicker();
 /* ===== Расписание из Google Таблицы ===== */
 const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTNgiCq4MBGwh1JdtHM_pt8ZVFtq4hEFVh3_qKPyGmcT7IMkNfQC_hjBYOvH6iSjx6NM9QL82DBIW7R/pub?gid=1070762167&single=true&output=csv";
