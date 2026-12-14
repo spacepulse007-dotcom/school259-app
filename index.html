@@ -93,31 +93,6 @@ textarea.in{min-height:92px;resize:vertical}
 .dots i.c{background:#fff;animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.35}}
 .mini.past{opacity:.5}
-.storybtn{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;margin-top:14px;border:0;border-radius:22px;color:#fff;font:inherit;text-align:left;cursor:pointer;background:linear-gradient(120deg,#ff5e8a,#7c5cff);box-shadow:0 14px 30px rgba(124,92,255,.35)}
-.storybtn:active{transform:scale(.98)}.storybtn b{display:block;font-size:16px}.storybtn small{opacity:.88}
-.storybtn .pl{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:16px}
-.storybtn .pl::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:ping 1.8s ease-out infinite}
-@keyframes ping{to{transform:scale(1.4);opacity:0}}
-#story{position:fixed;inset:0;z-index:45;display:none;color:#fff;background:#0b1236;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-#story.on{display:block;animation:fin .35s ease}
-#sbg{position:absolute;inset:0;transition:background .5s}
-#sbg::after{content:"";position:absolute;inset:0;background:radial-gradient(60vmax 60vmax at 80% 10%,rgba(255,255,255,.22),transparent 60%)}
-.bars{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 14px);display:flex;gap:4px;z-index:2}
-.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
-.bars i.done{background:#fff}.bars i b{display:block;height:100%;width:0;background:#fff}
-.bars i.act b{animation:sfill 4.5s linear forwards}.bars i.full b{width:100%}
-#story.paused .bars i.act b{animation-play-state:paused}
-@keyframes sfill{to{width:100%}}
-#sc{position:absolute;inset:0}
-.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 28px 60px;animation:sin .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes sin{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
-.sc .se{font-size:clamp(110px,34vw,170px);line-height:1;filter:drop-shadow(0 18px 30px rgba(0,0,0,.3));animation:flt 3.2s ease-in-out infinite}
-@keyframes flt{50%{transform:translateY(-14px) rotate(-3deg)}}
-.sc .st{margin-top:22px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);font-weight:700;font-size:13px}
-.sc h2{font-size:clamp(34px,11vw,52px);line-height:1.05;letter-spacing:-.03em;margin:16px 0 8px;overflow-wrap:anywhere}
-.sc p{opacity:.88;font-size:17px}
-.sc .sg{margin-top:18px;font-weight:800;font-size:15px;padding:7px 14px;border-radius:12px;background:rgba(0,0,0,.22)}
-.sx{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 28px);z-index:2;font-size:20px;opacity:.85;padding:6px 10px}
 .hero{cursor:pointer}.hero::before{content:"⤢";position:absolute;right:16px;bottom:12px;font-size:18px;opacity:.55;z-index:2}
 .hero[data-tod=night]{background:radial-gradient(260px 200px at 100% 0,rgba(140,160,255,.35),transparent 70%),linear-gradient(150deg,#0c1646,#2a3b9e)}
 .hero[data-tod=eve]{background:radial-gradient(260px 200px at 100% 0,rgba(255,210,74,.4),transparent 70%),linear-gradient(150deg,#4a24b8,#ff6a8a)}
@@ -170,7 +145,6 @@ nav button{transition:background .2s,color .2s,transform .15s}nav button:active{
   <div class="head"><div><h1 id="hello">Привет!</h1><p class="sub" id="date"></p></div><div class="daybadge"><b id="dnum"></b><small id="dmon"></small></div></div>
   <div class="hero glass" id="hero"></div>
   <div id="news" style="margin-top:14px"></div>
-  <button class="storybtn" id="storyBtn"><span class="pl">▶</span><span><b data-t="story">Мой день</b><small data-t="storyS">уроки как истории</small></span></button>
   <h3 data-t="today">Сегодня</h3>
   <div class="strip" id="strip"></div>
   <h3 id="evH" data-t="events">События</h3>
@@ -196,7 +170,6 @@ nav button{transition:background .2s,color .2s,transform .15s}nav button:active{
 
 <div class="picker" id="picker"><div class="pbox"><div class="chips" id="pickLang"></div><h2 data-t="pickClass">Выбери свой класс</h2><p class="sub" data-t="pickHint">Выбрать нужно один раз. Потом класс можно сменить в разделе «Ещё».</p><div class="pgrid" id="pgrid"></div></div></div>
 
-<div id="story"><div id="sbg"></div><div class="bars" id="sbars"></div><div class="sx">✕</div><div id="sc"></div></div>
 <div id="focus"><div class="aur"><i></i><i></i><i></i></div><div class="fc"><div class="fpill" id="fp"></div><div class="fring"><svg viewBox="0 0 220 220"><circle class="ft" cx="110" cy="110" r="100"/><circle class="fpr" id="fpr" cx="110" cy="110" r="100"/></svg><div class="fin"><span id="fe"></span><b id="fb"></b></div></div><h2 id="ft2"></h2><p id="fs"></p><div class="dots" id="fd"></div></div><div class="fx">✕</div></div>
 <nav><div>
   <button data-tab="home" class="on"><span>🏠</span><i data-t="navHome">Главная</i></button>
@@ -282,10 +255,10 @@ const CONTACTS = [
 /* ====================================== */
 
 const I18N = {
-  ru:{story:"Мой день",storyS:"уроки как истории",events:"События",uD:"дн",uH:"час",uM:"мин",uS:"сек",dShort:"дн.",win:"Окно",today:"Сегодня",quick:"Быстрый доступ",subs:"Замены",subsSub:"что изменилось",contacts:"Контакты",contactsSub:"учителя и школа",schedule:"Расписание",bells:"Звонки",more:"Ещё",myClass:"Мой класс",pickClass:"Выбери свой класс",pickHint:"Выбрать нужно один раз. Потом класс можно сменить в разделе «Ещё».",navHome:"Главная",navLessons:"Уроки",navBells:"Звонки",navMore:"Ещё",language:"Язык",
+  ru:{events:"События",uD:"дн",uH:"час",uM:"мин",uS:"сек",dShort:"дн.",win:"Окно",today:"Сегодня",quick:"Быстрый доступ",subs:"Замены",subsSub:"что изменилось",contacts:"Контакты",contactsSub:"учителя и школа",schedule:"Расписание",bells:"Звонки",more:"Ещё",myClass:"Мой класс",pickClass:"Выбери свой класс",pickHint:"Выбрать нужно один раз. Потом класс можно сменить в разделе «Ещё».",navHome:"Главная",navLessons:"Уроки",navBells:"Звонки",navMore:"Ещё",language:"Язык",
     hello:"Привет",lessonsFrom:a=>`уроки с ${a}`,noLessons:"Сегодня уроков нет",weekend:"Сегодня выходной",rest:"Отдыхай!",ended:"Уроки закончились",goodRest:"Хорошего отдыха!",untilStart:"до урока",untilEnd:"до звонка",brk:"Перемена",pre:"Скоро урок",minsLeft:"мин осталось",nowGoing:"Сейчас идёт",nextLesson:"Следующий урок",
     lessonAt:(n,t)=>`${n}-й урок, в ${t}`,lessonUntil:(n,t)=>`${n}-й урок, до ${t}`,lessonN:n=>`${n}-й урок`,then:"Дальше: ",noDay:"В этот день уроков нет 🎉",tomorrow:"завтра",firstLesson:d=>`Первый урок, ${d}`,tapChange:", нажми, чтобы сменить",notChosen:"не выбран"},
-  uz:{story:"Mening kunim",storyS:"darslar hikoya kabi",events:"Voqealar",uD:"kun",uH:"soat",uM:"daq",uS:"son",dShort:"kun",win:"Oyna",today:"Bugun",quick:"Tezkor kirish",subs:"Almashtirishlar",subsSub:"nima o'zgardi",contacts:"Kontaktlar",contactsSub:"o'qituvchilar va maktab",schedule:"Dars jadvali",bells:"Qo'ng'iroqlar",more:"Yana",myClass:"Mening sinfim",pickClass:"Sinfingni tanla",pickHint:"Bir marta tanlash kifoya. Keyin «Yana» bo'limida o'zgartirish mumkin.",navHome:"Asosiy",navLessons:"Darslar",navBells:"Qo'ng'iroq",navMore:"Yana",language:"Til",
+  uz:{events:"Voqealar",uD:"kun",uH:"soat",uM:"daq",uS:"son",dShort:"kun",win:"Oyna",today:"Bugun",quick:"Tezkor kirish",subs:"Almashtirishlar",subsSub:"nima o'zgardi",contacts:"Kontaktlar",contactsSub:"o'qituvchilar va maktab",schedule:"Dars jadvali",bells:"Qo'ng'iroqlar",more:"Yana",myClass:"Mening sinfim",pickClass:"Sinfingni tanla",pickHint:"Bir marta tanlash kifoya. Keyin «Yana» bo'limida o'zgartirish mumkin.",navHome:"Asosiy",navLessons:"Darslar",navBells:"Qo'ng'iroq",navMore:"Yana",language:"Til",
     hello:"Salom",lessonsFrom:a=>`darslar ${a} da boshlanadi`,noLessons:"Bugun dars yo'q",weekend:"Bugun dam olish kuni",rest:"Dam oling!",ended:"Darslar tugadi",goodRest:"Yaxshi dam oling!",untilStart:"darsgacha",untilEnd:"qo'ng'iroqqacha",brk:"Tanaffus",pre:"Tez orada dars",minsLeft:"daqiqa qoldi",nowGoing:"Hozir davom etmoqda",nextLesson:"Keyingi dars",
     lessonAt:(n,t)=>`${n}-dars, ${t} da`,lessonUntil:(n,t)=>`${n}-dars, ${t} gacha`,lessonN:n=>`${n}-dars`,then:"Keyingisi: ",noDay:"Bu kunda dars yo'q 🎉",tomorrow:"ertaga",firstLesson:d=>`Birinchi dars, ${d}`,tapChange:", almashtirish uchun bosing",notChosen:"tanlanmagan"}
 };
@@ -301,7 +274,7 @@ const NATIVE = !!(tg && tg.initData);
 if (NATIVE){ try{
   tg.MainButton.setParams({text:"Сохранить", color:"#1636c9", text_color:"#ffd24a"});
   tg.MainButton.onClick(async () => { tg.MainButton.showProgress(); try{ await $("admSave").onclick(); }catch(e){} tg.MainButton.hideProgress(); });
-  tg.BackButton.onClick(() => ST ? closeStory() : FOCUS ? closeFocus() : tab("more"));
+  tg.BackButton.onClick(() => FOCUS ? closeFocus() : tab("more"));
 }catch(e){} }
 function confetti(){
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
@@ -401,56 +374,6 @@ function tickEvents(){
     } else el.textContent = left >= 86400 ? Math.floor(left/86400)+" "+T("dShort") : hms(left);
   });
   if ([...els].some(el => +el.dataset.ts <= now)) renderEvents();
-}
-let ST = null, st0 = 0;
-function storyBuild(){
-  const L = (a,b) => lang === "ru" ? a : b, now = new Date(), secs = now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
-  let arr = null, k = 0, idx = 0;
-  for (; k <= 7; k++){
-    const t = new Date(now.getFullYear(), now.getMonth(), now.getDate()+k); idx = t.getDay()-1;
-    const a = idx >= 0 ? (SCHEDULE[cls][DAYS[idx]] || []) : [];
-    if (a.some(Boolean) && (k > 0 || secs < toMin(BELLS[a.length-1][1])*60)){ arr = a; break; }
-  }
-  if (!arr) return null;
-  const today = k === 0, label = today ? T("today") : k === 1 ? T("tomorrow") : DAYN[lang][idx], n = arr.filter(Boolean).length, last = arr.length-1, first = arr.findIndex(Boolean);
-  const pl = n%10 === 1 && n%100 !== 11 ? "урок" : (n%10 >= 2 && n%10 <= 4 && (n%100 < 10 || n%100 >= 20)) ? "урока" : "уроков";
-  const slides = [{c1:"#1636c9", c2:"#0b1236", emo:"👋", tag:cls+" · "+label, h:L("Привет","Salom")+(u && u.first_name ? ", "+u.first_name : "")+"!", p:n+" "+L(pl,"ta dars"), g:L("Начало в ","Boshlanishi ")+BELLS[first][0]}];
-  arr.forEach((l,i) => {
-    const [a,b] = BELLS[i], s = toMin(a)*60, e = toMin(b)*60;
-    let g = "";
-    if (today) g = secs >= e ? L("Прошёл","Tugagan") : secs >= s ? L("Сейчас идёт","Hozir davom etmoqda") : (m => L("Через ","Yana ")+(m >= 60 ? Math.floor(m/60)+L(" ч "," soat ")+m%60+L(" мин"," daq") : m+L(" мин"," daq")))(Math.ceil((s-secs)/60));
-    if (!l){ slides.push({c1:"#5a6b9a", c2:"#1a2147", emo:"☕", tag:a+" – "+b, h:T("win"), p:"", g}); return; }
-    const [em, c] = ic(l[0]);
-    slides.push({c1:c, c2:"#0b1236", emo:em, tag:T("lessonN", i+1)+" · "+a+" – "+b, h:subj(l[0]), p:l[1] || "", g, i});
-  });
-  slides.push({c1:"#7c5cff", c2:"#ff5e8a", emo:"🎉", tag:label, h:L("Это весь день","Kun shu bilan tugaydi"), p:L("Домой в ","Uyga ")+BELLS[last][1], g:""});
-  const j = today ? slides.findIndex(s => s.i !== undefined && secs < toMin(BELLS[s.i][1])*60) : -1;
-  return {slides, i: 0, start: j > 0 ? j : 0};
-}
-function storyShow(i){
-  const n = ST.slides.length;
-  if (i >= n) return closeStory();
-  if (i < 0) i = 0;
-  ST.i = i;
-  const s = ST.slides[i], last = i === n-1;
-  $("sbg").style.background = `linear-gradient(165deg,${s.c1},${s.c2})`;
-  $("sbars").innerHTML = ST.slides.map((_,j) => `<i class="${j < i ? "done" : j === i ? (last ? "full" : "act") : ""}"><b></b></i>`).join("");
-  $("sc").innerHTML = `<div class="sc"><div class="se">${s.emo}</div><div class="st">${s.tag}</div><h2>${esc(s.h)}</h2>${s.p ? `<p>${esc(s.p)}</p>` : ""}${s.g ? `<div class="sg">${s.g}</div>` : ""}</div>`;
-  try{ tg.HapticFeedback.selectionChanged(); }catch(e){}
-}
-function openStory(){
-  if (!cls) return;
-  const b = storyBuild();
-  if (!b) return;
-  ST = b; $("story").classList.add("on"); storyShow(b.start);
-  try{ tg.requestFullscreen(); }catch(e){}
-  try{ tg.HapticFeedback.impactOccurred("medium"); }catch(e){}
-  if (NATIVE) try{ tg.BackButton.show(); }catch(e){}
-}
-function closeStory(){
-  ST = null; $("story").classList.remove("on", "paused");
-  try{ tg.exitFullscreen(); }catch(e){}
-  if (NATIVE) try{ tg.BackButton.hide(); }catch(e){}
 }
 let HS = null, FOCUS = false;
 function paintFocus(){
@@ -659,11 +582,6 @@ $("admSave").onclick = async () => {
 };
 $("hero").onclick = () => { openFocus(); if ($("hero").dataset.m === "next") confetti(); };
 $("focus").onclick = closeFocus;
-$("storyBtn").onclick = openStory;
-$("story").addEventListener("pointerdown", () => { st0 = Date.now(); $("story").classList.add("paused"); });
-["pointerup","pointercancel","pointerleave"].forEach(ev => $("story").addEventListener(ev, () => $("story").classList.remove("paused")));
-$("story").addEventListener("click", e => { if (!ST) return; if (e.target.closest(".sx")) return closeStory(); if (Date.now() - st0 > 280) return; storyShow(ST.i + (e.clientX < innerWidth*.33 ? -1 : 1)); });
-$("story").addEventListener("animationend", e => { if (ST && e.target.matches(".bars .act b")) storyShow(ST.i + 1); });
 if (location.hash === "#confetti") setTimeout(confetti, 600);
 loadRemote();
 </script>
