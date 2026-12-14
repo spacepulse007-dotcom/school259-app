@@ -239,6 +239,27 @@ const ic = n => ICONS[n] || ["📘","#3b7bff"];
 const tg = window.Telegram && Telegram.WebApp;
 if (tg){ tg.ready(); tg.expand(); try{ tg.setHeaderColor("#eaf1ff"); tg.setBackgroundColor("#eaf1ff"); }catch(e){} }
 const $ = id => document.getElementById(id);
+const NATIVE = !!(tg && tg.initData);
+if (NATIVE){ try{
+  tg.MainButton.setParams({text:"Сохранить", color:"#1636c9", text_color:"#ffd24a"});
+  tg.MainButton.onClick(async () => { tg.MainButton.showProgress(); try{ await $("admSave").onclick(); }catch(e){} tg.MainButton.hideProgress(); });
+  tg.BackButton.onClick(() => tab("more"));
+}catch(e){} }
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const c = document.createElement("canvas"); c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50";
+  const w = c.width = innerWidth, h = c.height = innerHeight, x = c.getContext("2d");
+  document.body.appendChild(c);
+  const cols = ["#ffd24a","#3b7bff","#ff6a3d","#4dff9d","#ff6b8b","#7c5cff"];
+  const p = Array.from({length:120}, () => ({x: w/2 + (Math.random()-.5)*80, y: h*.35, vx: (Math.random()-.5)*15, vy: -Math.random()*14-4, s: 6+Math.random()*6, r: Math.random()*6, vr: (Math.random()-.5)*.3, c: cols[Math.random()*cols.length|0]}));
+  let t = 0;
+  (function f(){
+    x.clearRect(0,0,w,h); t++;
+    p.forEach(q => { q.vy += .35; q.vx *= .99; q.x += q.vx; q.y += q.vy; q.r += q.vr; x.save(); x.translate(q.x,q.y); x.rotate(q.r); x.fillStyle = q.c; x.globalAlpha = Math.max(0, 1 - t/160); x.fillRect(-q.s/2,-q.s/3,q.s,q.s*.6); x.restore(); });
+    if (t < 160) requestAnimationFrame(f); else c.remove();
+  })();
+  try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){}
+}
 const DAYS = ["Пн","Вт","Ср","Чт","Пт","Сб"];
 const DAYN = {ru:DAYS, uz:["Du","Se","Ch","Pa","Ju","Sh"]};
 const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
@@ -263,6 +284,10 @@ function tab(id){
   document.querySelectorAll("main > section").forEach(s => s.classList.toggle("on", s.id === id));
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === id));
   window.scrollTo(0,0); try{ tg.HapticFeedback.selectionChanged(); }catch(e){}
+  const adm = id === "admin" && NATIVE;
+  document.querySelector("nav").style.display = adm ? "none" : "";
+  $("admSave").style.display = NATIVE ? "none" : "";
+  if (NATIVE) try{ if (adm){ tg.BackButton.show(); tg.MainButton.show(); } else { tg.BackButton.hide(); tg.MainButton.hide(); } }catch(e){}
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.tab));
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => tab("more"));
@@ -351,6 +376,8 @@ function renderHome(fast){
   const key = [mode, title, sub, dots, emo, lang].join("|");
   if ($("hero").dataset.k !== key){ $("hero").dataset.k = key; $("hero").innerHTML = `<div class="ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle class="t" cx="56" cy="56" r="50"/><circle class="p" cx="56" cy="56" r="50" id="hp"/></svg><div><span class="re">${emo}</span><b id="hb"></b></div></div><div class="info"><div class="pill ${mode}">${PILL}</div><b>${title}</b><span>${sub}</span><div class="dots">${dots}</div></div>`; }
   $("hb").textContent = big; $("hb").className = big.length > 5 ? "lg" : ""; $("hp").style.strokeDashoffset = 314*(1-(pct||ring));
+  $("hero").dataset.m = mode;
+  if (mode === "next" && (dn === "Пт" || dn === "Сб") && list.some(Boolean)){ try{ const k = "cf"+d.toDateString(); if (!localStorage.getItem(k)){ localStorage.setItem(k, "1"); confetti(); } }catch(e){} }
   if (!fast) $("strip").innerHTML = list.some(Boolean) ? list.map((l,i) => {
     if (!l) return "";
     const [e] = ic(l[0]), cur = mins >= toMin(BELLS[i][0]) && mins < toMin(BELLS[i][1]);
@@ -496,9 +523,11 @@ $("admSave").onclick = async () => {
     SUBS_REMOTE = subs; NEWS = news;
     try{ localStorage.setItem("sheetCache", JSON.stringify(draft)); }catch(e){}
     applySchedule(JSON.parse(JSON.stringify(draft)));
-    $("admMsg").textContent = "Сохранено ✅";
-  }catch(e){ $("admMsg").textContent = "Ошибка сохранения. Проверь, что ты в списке админов."; }
+    $("admMsg").textContent = "Сохранено ✅"; try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){}
+  }catch(e){ $("admMsg").textContent = "Ошибка сохранения. Проверь, что ты в списке админов."; try{ tg.HapticFeedback.notificationOccurred("error"); }catch(e){} }
 };
+$("hero").onclick = () => { if ($("hero").dataset.m === "next") confetti(); };
+if (location.hash === "#confetti") setTimeout(confetti, 600);
 loadRemote();
 </script>
 </body>
