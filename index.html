@@ -189,7 +189,7 @@ html[data-theme=dark] .toast{background:#ffd24a;color:#0b1236}
   <div class="acard glass"><label>Класс</label><div class="chips" id="admClass"></div><label>День</label><div class="chips" id="admDay"></div></div>
   <h3>Уроки</h3>
   <div id="admSlots"></div>
-  <div class="acard glass"><label>Новый класс</label><div class="arow"><input class="in" id="newCls" placeholder="Например, 10A"><button class="chip add" id="addCls">＋</button></div></div>
+  <div class="acard glass"><label>Новый класс</label><div class="arow"><input class="in" id="newCls" placeholder="Например, 11D"><button class="chip add" id="addCls">＋</button></div></div>
   <datalist id="subjList"></datalist>
 </section>
 </main>
@@ -212,61 +212,37 @@ html[data-theme=dark] .toast{background:#ffd24a;color:#0b1236}
 /* ====== ТВОИ ДАННЫЕ: меняй здесь ====== */
 // null = в это время урока нет (окно). Формат урока: ["Предмет","Учитель"]
 let SCHEDULE = {
-  "9A": {
-    "Пн": [["Biologiya","Kulmatova U"], ["Uzb. t","Yoriyeva M"], ["Informatika","Babajanova O"], ["Jism. tarb.","Ganiyev U"], ["Rus tili","Djabbarova M"]],
-    "Вт": [["Liter","Djabbarova M"], ["Informatika","Babajanova O"], ["Algebra","Quvondiqova G"], ["Jahon tar.","Xujamurodova S"], ["Rus tili","Djabbarova M"], ["O'zb. tar.","Xujamurodova S"]],
-    "Ср": [["Geometriya","Quvondiqova G"], ["Kimyo","Tashpulatova N"], ["O'zb. tar.","Xujamurodova S"], ["Rus tili","Djabbarova M"], ["Jism. tarb.","Ganiyev U"], ["Tadbirkorlik","Bobomurodov B"]],
-    "Чт": [["Huquq","Xujamurodova S"], ["Rus tili","Djabbarova M"], ["Ingliz tili","Raximova K"], ["Fizika","Axtamova K"], ["Geometriya","Quvondiqova G"]],
-    "Пт": [["Rus tili","Djabbarova M"], ["Fizika","Axtamova K"], ["Jism. tarb.","Ganiyev U"], ["Informatika","Babajanova O"], ["Tarbiya","Xasanova M"]],
-    "Сб": [["Tadbirkorlik","Bobomurodov B"], ["Huquq","Xujamurodova S"], ["Biologiya","Kulmatova U"], ["Geometriya","Quvondiqova G"]]
-  },
-  "9B": {
-    "Пн": [["Uzb. t","Yoriyeva M"], ["Jahon tar.","Xujamurodova S"], ["Algebra","Quvondiqova G"], ["Jism. tarb.","Ganiyev U"]],
-    "Вт": [["Fizika","Axtamova K"], ["Tadbirkorlik","Bobomurodov B"], ["Rus tili","Djabbarova M"], ["Liter","Djabbarova M"], ["Uzb. t","Yoriyeva M"], ["Astronomiya","Axtamova K"]],
-    "Ср": [["Jahon tar.","Xujamurodova S"], ["Tarbiya","Xasanova M"], ["Rus tili","Djabbarova M"], ["Fizika","Axtamova K"], ["Uzb. t","Yoriyeva M"]],
-    "Чт": [["Kimyo","Tashpulatova N"], ["O'zb. tar.","Xujamurodova S"], ["Rus tili","Djabbarova M"], ["Jahon tar.","Xujamurodova S"], ["Uzb. t","Yoriyeva M"], ["Liter","Djabbarova M"]],
-    "Пт": [["Ingliz tili","Raximova K"], ["Biologiya","Kulmatova U"], ["Jism. tarb.","Ganiyev U"], ["Liter","Djabbarova M"], ["Geometriya","Quvondiqova G"]],
-    "Сб": [["Algebra","Quvondiqova G"], ["Fizika","Axtamova K"], ["Uzb. t","Yoriyeva M"], ["Jism. tarb.","Ganiyev U"]]
-  },
-  "10A": {
-    "Пн": [["Fizika","Axtamova K"], ["Ingliz tili","Raximova K"], ["Uzb. t","Yoriyeva M"], ["Liter","Djabbarova M"]],
-    "Вт": [["Liter","Djabbarova M"], ["Jism. tarb.","Ganiyev U"], ["Geometriya","Quvondiqova G"], ["Huquq","Xujamurodova S"], ["Algebra","Quvondiqova G"], ["Rus tili","Djabbarova M"]],
-    "Ср": [["Fizika","Axtamova K"], ["Huquq","Xujamurodova S"], ["Kimyo","Tashpulatova N"], ["Uzb. t","Yoriyeva M"], ["Biologiya","Kulmatova U"]],
-    "Чт": [["Biologiya","Kulmatova U"], ["Fizika","Axtamova K"], ["Geometriya","Quvondiqova G"], ["Liter","Djabbarova M"]],
-    "Пт": [["Informatika","Babajanova O"], ["Liter","Djabbarova M"], ["Geometriya","Quvondiqova G"], ["Biologiya","Kulmatova U"], ["Kimyo","Tashpulatova N"], ["Huquq","Xujamurodova S"]],
-    "Сб": [["Tarbiya","Xasanova M"], ["Kimyo","Tashpulatova N"], ["Ingliz tili","Raximova K"]]
-  },
-  "10B": {
-    "Пн": [["Kimyo","Tashpulatova N"], ["Geometriya","Quvondiqova G"], ["Jism. tarb.","Ganiyev U"], ["Astronomiya","Axtamova K"], ["Fizika","Axtamova K"], ["O'zb. tar.","Xujamurodova S"]],
-    "Вт": [["Geometriya","Quvondiqova G"], ["Liter","Djabbarova M"], ["Rus tili","Djabbarova M"], ["Astronomiya","Axtamova K"], ["O'zb. tar.","Xujamurodova S"]],
-    "Ср": [["Jahon tar.","Xujamurodova S"], ["Biologiya","Kulmatova U"], ["Uzb. t","Yoriyeva M"], ["Jism. tarb.","Ganiyev U"], ["O'zb. tar.","Xujamurodova S"]],
-    "Чт": [["Astronomiya","Axtamova K"], ["Huquq","Xujamurodova S"], ["Algebra","Quvondiqova G"], ["O'zb. tar.","Xujamurodova S"]],
-    "Пт": [["Geometriya","Quvondiqova G"], ["Ingliz tili","Raximova K"], ["Uzb. t","Yoriyeva M"], ["Rus tili","Djabbarova M"], ["Jahon tar.","Xujamurodova S"], ["Tarbiya","Xasanova M"]],
-    "Сб": [["Kimyo","Tashpulatova N"], ["Jism. tarb.","Ganiyev U"], ["Liter","Djabbarova M"]]
-  },
   "11A": {
-    "Пн": [["Huquq","Xujamurodova S"], ["Jism. tarb.","Ganiyev U"], ["Ingliz tili","Raximova K"], ["O'zb. tar.","Xujamurodova S"]],
-    "Вт": [["O'zb. tar.","Xujamurodova S"], ["Ingliz tili","Raximova K"], ["Algebra","Quvondiqova G"], ["Uzb. t","Yoriyeva M"]],
-    "Ср": [["Uzb. t","Yoriyeva M"], ["Liter","Djabbarova M"], ["Geometriya","Quvondiqova G"], ["Fizika","Axtamova K"], ["Algebra","Quvondiqova G"]],
-    "Чт": [["Biologiya","Kulmatova U"], ["Tarbiya","Xasanova M"], ["Liter","Djabbarova M"], ["Jahon tar.","Xujamurodova S"], ["Ingliz tili","Raximova K"], ["Rus tili","Djabbarova M"]],
-    "Пт": [["Liter","Djabbarova M"], ["Biologiya","Kulmatova U"], ["Tarbiya","Xasanova M"], ["O'zb. tar.","Xujamurodova S"], ["Huquq","Xujamurodova S"], ["Ingliz tili","Raximova K"]],
-    "Сб": [["O'zb. tar.","Xujamurodova S"], ["Huquq","Xujamurodova S"], ["Jahon tar.","Xujamurodova S"], ["Ingliz tili","Raximova K"]]
+    "Пн": [["Kelajak soati", "Malikova S"], ["Informatika", "Ergashova E / Boymirzayeva Z"], ["Astronomiya", "Axtamova K"], ["Huquq", "Sharipov J"], ["Kimyo", "Xalilova R"], ["ChQBT", "Sharipov J"], ["Ingliz tili", "Raximova K / Malikova S"]],
+    "Вт": [["ChQBT", "Sharipov J"], ["Biologiya", "Ernazarova S"], ["Fizika", "Gulumbayev B"], ["Algebra", "Fayziyeva S"], ["Reading / Writing", ""], ["Speaking", ""]],
+    "Ср": [["Tarbiya", "Xasanova M"], ["Aniqlanmoqda", ""], ["Geometriya", "Fayziyeva S"], ["Algebra", "Fayziyeva S"], ["Rus tili", "Sapayeva Z / Djabbarova M"]],
+    "Чт": [["Tadbirkorlik", "Maxkamova L"], ["Rus tili", "Sapayeva Z / Djabbarova M"], ["Ona tili", "Xolmirzayeva F"], ["O'zb. tar.", "Aliakbarova G"], ["Reading / Writing", ""], ["Speaking", ""]],
+    "Пт": [["Ona tili", "Xolmirzayeva F"], ["Fizika", "Gulumbayev B"], ["Algebra", "Fayziyeva S"], ["Adabiyot", "Xolmirzayeva F"], ["Jism. tarb.", "Ganiyev U / Baratov O"], ["Geometriya", "Fayziyeva S"], ["Informatika", "Ergashova E / Boymirzayeva Z"]],
+    "Сб": [["Ingliz tili", "Raximova K / Malikova S"], ["Biologiya", "Ernazarova S"], ["Jism. tarb.", "Ganiyev U / Baratov O"], ["Adabiyot", "Xolmirzayeva F"], ["Kimyo", "Xalilova R"]]
   },
   "11B": {
-    "Пн": [["Jism. tarb.","Ganiyev U"], ["Ingliz tili","Raximova K"], ["O'zb. tar.","Xujamurodova S"], ["Huquq","Xujamurodova S"], ["Tarbiya","Xasanova M"]],
-    "Вт": [["Tarbiya","Xasanova M"], ["Jahon tar.","Xujamurodova S"], ["Jism. tarb.","Ganiyev U"], ["Geometriya","Quvondiqova G"], ["Ingliz tili","Raximova K"]],
-    "Ср": [["O'zb. tar.","Xujamurodova S"], ["Astronomiya","Axtamova K"], ["Jahon tar.","Xujamurodova S"], ["Ingliz tili","Raximova K"]],
-    "Чт": [["Tarbiya","Xasanova M"], ["Astronomiya","Axtamova K"], ["Rus tili","Djabbarova M"], ["Fizika","Axtamova K"], ["Huquq","Xujamurodova S"], ["Biologiya","Kulmatova U"]],
-    "Пт": [["O'zb. tar.","Xujamurodova S"], ["Rus tili","Djabbarova M"], ["Tarbiya","Xasanova M"], ["Ingliz tili","Raximova K"], ["Fizika","Axtamova K"], ["Huquq","Xujamurodova S"]],
-    "Сб": [["Ingliz tili","Raximova K"], ["Astronomiya","Axtamova K"], ["Kimyo","Tashpulatova N"]]
+    "Пн": [["Kelajak soati", "Gulumbayev B"], ["Fizika", "Axtamova K"], ["Jism. tarb.", "Ganiyev U / Baratov O"], ["Liter", "Gordiyeva L"], ["Geometriya", "Quvondiqova G"], ["Algebra", "Quvondiqova G"]],
+    "Вт": [["Algebra", "Quvondiqova G"], ["ChQBT", "Sharipov J"], ["O'zb. tar.", "Xujamurodova S"], ["Kimyo", "Tashpulatova N"], ["Reading / Writing", ""], ["Speaking", ""]],
+    "Ср": [["Geometriya", "Quvondiqova G"], ["Jahon tar.", "Xudoyboqov O"], ["Uzb. t", "Xolmirzayeva F / Abdullayeva Z"], ["Ingliz tili", "Raximova K / Malikova S"], ["ChQBT", "Sharipov J"], ["Informatika", "Babajanova O / Ergashova E"]],
+    "Чт": [["Biologiya", "Kulmatova U"], ["Jism. tarb.", "Ganiyev U / Baratov O"], ["Rus tili", "Gordiyeva L"], ["Huquq", "Xujamurodova S"], ["Reading / Writing", ""], ["Speaking", ""]],
+    "Пт": [["Fizika", "Axtamova K"], ["Liter", "Gordiyeva L"], ["Tadbirkorlik", "Bobomurodov B"], ["Astronomiya", "Axtamova K"], ["Tarbiya", "Xasanova M"], ["Uzb. t", "Xolmirzayeva F / Abdullayeva Z"]],
+    "Сб": [["Informatika", "Babajanova O / Ergashova E"], ["Ingliz tili", "Raximova K / Malikova S"], ["Biologiya", "Kulmatova U"], ["Kimyo", "Tashpulatova N"], ["Algebra", "Quvondiqova G"], ["Uzb. t", "Xolmirzayeva F / Abdullayeva Z"]]
+  },
+  "11V": {
+    "Пн": [["Kelajak soati", "Bekmuratova N"], ["Geometriya", "Quvondiqova G"], ["Liter", "Sapayeva Z"], ["Tadbirkorlik", "Bobomurodov B"], ["Uzb. t", "Xolmirzayeva F / Sobirqulova M"], ["Jism. tarb.", "Ganiyev U / Baratov O"]],
+    "Вт": [["Fizika", "Axtamova K"], ["Algebra", "Quvondiqova G"], ["O'zb. tar.", "Aliakbarova G"], ["ChQBT", "Sharipov J"], ["Reading / Writing", ""], ["Speaking", ""]],
+    "Ср": [["ChQBT", "Sharipov J"], ["Informatika", "Babajanova O / Ergashova E"], ["Jahon tar.", "Aliakbarova G"], ["Rus tili", "Sapayeva Z"], ["Ingliz tili", "Raximova K / Malikova S"], ["Uzb. t", "Xolmirzayeva F / Sobirqulova M"]],
+    "Чт": [["Geometriya", "Quvondiqova G"], ["Biologiya", "Kulmatova U"], ["Astronomiya", "Axtamova K"], ["Kimyo", "Tashpulatova N"], ["Reading / Writing", ""], ["Speaking", ""]],
+    "Пт": [["Liter", "Sapayeva Z"], ["Jism. tarb.", "Ganiyev U / Baratov O"], ["Kimyo", "Tashpulatova N"], ["Tarbiya", "Xasanova M"], ["Algebra", "Quvondiqova G"], ["Fizika", "Axtamova K"]],
+    "Сб": [["Biologiya", "Kulmatova U"], ["Informatika", "Babajanova O / Ergashova E"], ["Huquq", "Xujamurodova S"], ["Ingliz tili", "Raximova K / Malikova S"], ["Uzb. t", "Xolmirzayeva F / Sobirqulova M"], ["Algebra", "Quvondiqova G"]]
   },
   "11G": {
-    "Пн": [null, ["Biologiya","Kulmatova U"], ["Kimyo","Tashpulatova N"], ["Uzb. t","Yoriyeva M / Pirnazarova M"], ["Fizika","Axtamova K"]],
-    "Вт": [["Kimyo","Tashpulatova N"], ["Jahon tar.","Xujamurodova S"], ["ChQBT","Sharipov J"], ["Astronomiya","Axtamova K"]],
-    "Ср": [["Informatika","Babajanova O / Boymirzayeva Z"], ["Ingliz tili","Raximova K / Malikova S"], ["Algebra","Quvondiqova G"], ["ChQBT","Sharipov J"], ["Uzb. t","Yoriyeva M / Pirnazarova M"], ["Jism. tarb.","Ganiyev U / Baratov O"], ["Geometriya","Quvondiqova G"]],
-    "Чт": [["O'zb. tar.","Xujamurodova S"], ["Tarbiya","Xasanova M"], ["Jism. tarb.","Ganiyev U / Baratov O"], ["Uzb. t","Yoriyeva M / Pirnazarova M"]],
-    "Пт": [["Biologiya","Kulmatova U"], ["Informatika","Babajanova O / Boymirzayeva Z"], ["Ingliz tili","Raximova K / Malikova S"], ["Algebra","Quvondiqova G"], ["Liter","Djabbarova M"], ["Geometriya","Quvondiqova G"], ["Tadbirkorlik","Bobomurodov B"]],
-    "Сб": [["Fizika","Axtamova K"], ["Liter","Djabbarova M"], ["Algebra","Quvondiqova G"], ["Rus tili","Djabbarova M"], ["Huquq","Xujamurodova S"]]
+    "Пн": [["Kelajak soati", "Gordeyeva L"], ["Biologiya", "Kulmatova U"], ["Kimyo", "Tashpulatova N"], ["Uzb. t", "Yoriyeva M / Pirnazarova M"], ["Fizika", "Axtamova K"]],
+    "Вт": [["Kimyo", "Tashpulatova N"], ["Jahon tar.", "Xujamurodova S"], ["ChQBT", "Sharipov J"], ["Astronomiya", "Axtamova K"], ["Reading / Writing", ""], ["Speaking", ""]],
+    "Ср": [["Informatika", "Babajanova O / Boymirzayeva Z"], ["Ingliz tili", "Raximova K / Malikova S"], ["Algebra", "Quvondiqova G"], ["ChQBT", "Sharipov J"], ["Uzb. t", "Yoriyeva M / Pirnazarova M"], ["Jism. tarb.", "Ganiyev U / Baratov O"], ["Geometriya", "Quvondiqova G"]],
+    "Чт": [["O'zb. tar.", "Xujamurodova S"], ["Tarbiya", "Xasanova M"], ["Jism. tarb.", "Ganiyev U / Baratov O"], ["Uzb. t", "Yoriyeva M / Pirnazarova M"], ["Reading / Writing", ""], ["Speaking", ""]],
+    "Пт": [["Biologiya", "Kulmatova U"], ["Informatika", "Babajanova O / Boymirzayeva Z"], ["Ingliz tili", "Raximova K / Malikova S"], ["Algebra", "Quvondiqova G"], ["Liter", "Djabbarova M"], ["Geometriya", "Quvondiqova G"], ["Tadbirkorlik", "Bobomurodov B"]],
+    "Сб": [["Fizika", "Axtamova K"], ["Liter", "Djabbarova M"], ["Algebra", "Quvondiqova G"], ["Rus tili", "Djabbarova M"], ["Huquq", "Xujamurodova S"]]
   }
 };
 const BELLS = [["08:00","08:45"],["08:50","09:35"],["09:40","10:25"],["10:40","11:25"],["11:30","12:15"],["12:20","13:05"],["13:10","13:55"]];
@@ -290,10 +266,10 @@ const I18N = {
     hello:"Salom",lessonsFrom:a=>`darslar ${a} da boshlanadi`,noLessons:"Bugun dars yo'q",weekend:"Bugun dam olish kuni",rest:"Dam oling!",ended:"Darslar tugadi",goodRest:"Yaxshi dam oling!",untilStart:"darsgacha",untilEnd:"qo'ng'iroqqacha",brk:"Tanaffus",pre:"Tez orada dars",minsLeft:"daqiqa qoldi",nowGoing:"Hozir davom etmoqda",nextLesson:"Keyingi dars",
     lessonAt:(n,t)=>`${n}-dars, ${t} da`,lessonUntil:(n,t)=>`${n}-dars, ${t} gacha`,lessonN:n=>`${n}-dars`,then:"Keyingisi: ",noDay:"Bu kunda dars yo'q 🎉",tomorrow:"ertaga",firstLesson:d=>`Birinchi dars, ${d}`,tapChange:", almashtirish uchun bosing",notChosen:"tanlanmagan"}
 };
-const SUBJ_RU = {"Kimyo":"Химия","Biologiya":"Биология","Fizika":"Физика","Informatika":"Информатика","Algebra":"Алгебра","Geometriya":"Геометрия","Ingliz tili":"Английский","Liter":"Литература","Rus tili":"Русский язык","Uzb. t":"Узбекский язык","O'zb. tar.":"История Узбекистана","Jahon tar.":"Всемирная история","Jism. tarb.":"Физкультура","ChQBT":"НВП","Astronomiya":"Астрономия","Tarbiya":"Воспитание","Huquq":"Право","Tadbirkorlik":"Бизнес"};
+const SUBJ_RU = {"Kelajak soati":"Час будущего","Ona tili":"Родной язык","Adabiyot":"Адабиёт (литература)","Reading / Writing":"Reading / Writing","Aniqlanmoqda":"Уточняется","Kimyo":"Химия","Biologiya":"Биология","Fizika":"Физика","Informatika":"Информатика","Algebra":"Алгебра","Geometriya":"Геометрия","Ingliz tili":"Английский","Liter":"Литература","Rus tili":"Русский язык","Uzb. t":"Узбекский язык","O'zb. tar.":"История Узбекистана","Jahon tar.":"Всемирная история","Jism. tarb.":"Физкультура","ChQBT":"НВП","Astronomiya":"Астрономия","Tarbiya":"Воспитание","Huquq":"Право","Tadbirkorlik":"Бизнес"};
 const WD = {ru:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],uz:["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"]};
 const MON = {ru:["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"],uz:["yan","fev","mar","apr","may","iyn","iyl","avg","sen","okt","noy","dek"]};
-const ICONS = {"Kimyo":["🧪","#2ecc9a"],"Biologiya":["🌿","#34c759"],"Fizika":["⚛️","#5a8bff"],"Informatika":["💻","#7c5cff"],"Algebra":["📐","#7c5cff"],"Geometriya":["📏","#5a8bff"],"Ingliz tili":["🇬🇧","#4aa8ff"],"Liter":["📖","#ff9f5a"],"Rus tili":["✏️","#ff6b8b"],"Uzb. t":["✏️","#ff6b8b"],"O'zb. tar.":["🏛️","#c9a24b"],"Jahon tar.":["🌍","#27b8ff"],"Jism. tarb.":["⚽","#3ddc97"],"ChQBT":["🎖️","#8a8f4a"],"Astronomiya":["🔭","#7c5cff"],"Tarbiya":["🤝","#ff9f5a"],"Huquq":["⚖️","#c9a24b"],"Tadbirkorlik":["💼","#ffb020"]};
+const ICONS = {"Kelajak soati":["🚀","#3b7bff"],"Ona tili":["✒️","#ff6b8b"],"Adabiyot":["📚","#ff9f5a"],"Reading / Writing":["📝","#e0b000"],"Speaking":["🗣️","#34c759"],"Aniqlanmoqda":["❔","#8a94b8"],"Kimyo":["🧪","#2ecc9a"],"Biologiya":["🌿","#34c759"],"Fizika":["⚛️","#5a8bff"],"Informatika":["💻","#7c5cff"],"Algebra":["📐","#7c5cff"],"Geometriya":["📏","#5a8bff"],"Ingliz tili":["🇬🇧","#4aa8ff"],"Liter":["📖","#ff9f5a"],"Rus tili":["✏️","#ff6b8b"],"Uzb. t":["✏️","#ff6b8b"],"O'zb. tar.":["🏛️","#c9a24b"],"Jahon tar.":["🌍","#27b8ff"],"Jism. tarb.":["⚽","#3ddc97"],"ChQBT":["🎖️","#8a8f4a"],"Astronomiya":["🔭","#7c5cff"],"Tarbiya":["🤝","#ff9f5a"],"Huquq":["⚖️","#c9a24b"],"Tadbirkorlik":["💼","#ffb020"]};
 const ic = n => ICONS[n] || ["📘","#3b7bff"];
 const tg = window.Telegram && Telegram.WebApp;
 function applyTheme(){
@@ -334,7 +310,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 let SUBS_REMOTE = null, NEWS = [], draft = null, aCls = null, aDay = "Пн";
 const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
 
-try { const c = JSON.parse(localStorage.getItem("sheetCache")); if (c && Object.keys(c).length) SCHEDULE = c; } catch(e){}
+try { const c = JSON.parse(localStorage.getItem("schedule11")); if (c && Object.keys(c).length) SCHEDULE = c; } catch(e){}
 let lang = null, cls = null;
 try { lang = localStorage.getItem("lang"); cls = localStorage.getItem("schoolClass"); } catch(e){}
 if (lang !== "ru" && lang !== "uz") lang = (u && u.language_code === "uz") ? "uz" : "ru";
@@ -378,17 +354,6 @@ function renderSchedule(){
   }).join("") : `<p class="empty">${T("noDay")}</p>`;
 }
 const fmt = s => { const h = Math.floor(s/3600), m = Math.floor(s%3600/60); return (h ? h+":"+pad(m) : pad(m)) + ":" + pad(s%60); };
-function nextStart(){
-  const now = new Date();
-  for (let k = 1; k <= 7; k++){
-    const t = new Date(now.getFullYear(), now.getMonth(), now.getDate()+k), i = t.getDay()-1;
-    const l = i >= 0 ? (SCHEDULE[cls][DAYS[i]] || []) : [], j = l.findIndex(Boolean);
-    if (j < 0) continue;
-    const [h,m] = BELLS[j][0].split(":").map(Number);
-    t.setHours(h, m, 0, 0);
-    return {sec: Math.round((t - now)/1000), name: l[j][0], when: k === 1 ? T("tomorrow") : DAYN[lang][i]};
-  }
-}
 const hms = s => pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);
 function renderEvents(){
   const now = Date.now(), list = EVENTS.map(x => ({...x, ts: +new Date(x.date)})).filter(x => x.ts > now).sort((a,b) => a.ts - b.ts);
@@ -448,17 +413,25 @@ function renderHome(fast){
   $("date").textContent = WD[lang][d.getDay()] + (cls ? " · " + cls : "") + ", " + T("lessonsFrom", BELLS[0][0]);
   $("dnum").textContent = d.getDate();
   $("dmon").textContent = MON[lang][d.getMonth()];
-  let big = "–", unit = "", title = T("ended"), sub = T("goodRest"), pct = 0, ring = 0, found = false, mode = "next", left = 9999, emo = "🎓";
+  let big = "–", unit = "", title = T("ended"), sub = T("goodRest"), pct = 0, ring = 0, found = false, mode = "next", left = 9999, emo = "🎓", early = false;
   if (!list.some(Boolean)){ title = dn ? T("noLessons") : T("weekend"); sub = T("rest"); }
   for (let i = 0; i < list.length; i++){
     if (!list[i]) continue;
     const s = toMin(BELLS[i][0]), e = toMin(BELLS[i][1]), name = subj(list[i][0]);
-    if (secs < s*60){ found = true; mode = i === list.findIndex(Boolean) ? "pre" : "brk"; emo = ic(list[i][0])[0]; big = fmt(s*60-secs); unit = T("untilStart"); ring = Math.max(0, 1-(s*60-secs)/600); title = name; sub = T("lessonAt", i+1, BELLS[i][0]); break; }
+    if (secs < s*60){
+      found = true; const first = i === list.findIndex(Boolean), wait = s*60-secs;
+      mode = first ? "pre" : "brk"; emo = ic(list[i][0])[0]; title = name; sub = T("lessonAt", i+1, BELLS[i][0]);
+      // перед первым уроком таймер включается только за час
+      early = first && wait > 3600;
+      if (early) big = BELLS[i][0];
+      else { big = fmt(wait); unit = T("untilStart"); ring = Math.max(0, 1-wait/(first ? 3600 : 600)); }
+      break;
+    }
     if (secs < e*60){ found = true; mode = "live"; left = e*60-secs; emo = ic(list[i][0])[0]; const nx = list.slice(i+1).find(Boolean); big = fmt(e*60-secs); unit = T("untilEnd"); pct = (secs-s*60)/((e-s)*60); title = name; sub = T("lessonUntil", i+1, BELLS[i][1]) + (nx ? ". " + T("then") + subj(nx[0]) : ""); break; }
   }
-  if (!found && cls){ const n = nextStart(); if (n){ big = fmt(n.sec); unit = T("untilStart"); title = subj(n.name); emo = ic(n.name)[0]; sub = T("firstLesson", n.when); } }
+  if (!found) big = list.some(Boolean) ? "🎉" : "😴";
   const dots = list.map((l,i) => l ? `<i class="${secs >= toMin(BELLS[i][1])*60 ? "d" : secs >= toMin(BELLS[i][0])*60 ? "c" : ""}"></i>` : "").join("");
-  const PILL = {live: T("nowGoing"), brk: T("brk"), pre: T("pre"), next: T("nextLesson")}[mode];
+  const PILL = {live: T("nowGoing"), brk: T("brk"), pre: early ? T("today") : T("pre"), next: T("today")}[mode];
   $("hero").classList.toggle("warn", mode === "live" && left <= 300);
   const key = [mode, title, sub, dots, emo, lang].join("|");
   if ($("hero").dataset.k !== key){ $("hero").dataset.k = key; $("hero").innerHTML = `<div class="ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle class="t" cx="56" cy="56" r="50"/><circle class="p" cx="56" cy="56" r="50" id="hp"/></svg><div><b id="hb"></b></div></div><div class="info"><div class="pill ${mode}">${PILL}</div><b>${title}</b><span>${sub}</span><div class="dots">${dots}</div></div>`; }
@@ -550,8 +523,8 @@ async function loadSheet(){
     const r = await fetch(SHEET_URL);
     if (!r.ok) return;
     const data = sheetToSchedule(parseCSV(await r.text()));
-    if (!Object.keys(data).length) return;
-    try{ localStorage.setItem("sheetCache", JSON.stringify(data)); }catch(e){}
+    if (!data["11V"]) return;
+    try{ localStorage.setItem("schedule11", JSON.stringify(data)); }catch(e){}
     applySchedule(data);
   }catch(e){}
 }
@@ -565,11 +538,14 @@ async function loadRemote(){
     try{
       const r = await fetch(API + "/data");
       const d = await r.json();
-      if (r.ok && d.schedule && Object.keys(d.schedule).length){
+      if (r.ok && d.schedule && d.schedule["11V"]){
         SUBS_REMOTE = d.subs || []; NEWS = d.news || [];
-        try{ localStorage.setItem("sheetCache", JSON.stringify(d.schedule)); }catch(e){}
+        try{ localStorage.setItem("schedule11", JSON.stringify(d.schedule)); }catch(e){}
         applySchedule(d.schedule);
-      } else await loadSheet();
+      } else {
+        if (r.ok){ SUBS_REMOTE = d.subs || []; NEWS = d.news || []; renderLists(); }
+        await loadSheet();
+      }
     }catch(e){ await loadSheet(); }
     checkAdmin();
   } else loadSheet();
@@ -614,7 +590,7 @@ $("admSave").onclick = async () => {
     const r = await fetch(API + "/save", {method: "POST", headers: authH(), body: JSON.stringify({schedule: draft, subs, news})});
     if (!r.ok) throw 0;
     SUBS_REMOTE = subs; NEWS = news;
-    try{ localStorage.setItem("sheetCache", JSON.stringify(draft)); }catch(e){}
+    try{ localStorage.setItem("schedule11", JSON.stringify(draft)); }catch(e){}
     applySchedule(JSON.parse(JSON.stringify(draft)));
     admToast("Сохранено ✅"); try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){}
   }catch(e){ admToast("Ошибка сохранения. Проверь, что ты в списке админов.", 4000); try{ tg.HapticFeedback.notificationOccurred("error"); }catch(e){} }
